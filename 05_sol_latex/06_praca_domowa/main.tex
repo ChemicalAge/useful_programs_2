@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\fi
+\IfFileExists{polish.ldf}{\usepackage[polish]{babel}}{}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+
+% --- makra ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newtcolorbox{tresc}{colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,title=Treść zadania,
+  boxrule=0.6pt,arc=2pt}
+\newtcolorbox{teoria}{colback=green!4,colframe=green!40!black,fonttitle=\bfseries,title=Teoria i wzory,
+  boxrule=0.6pt,arc=2pt}
+\newcommand{\krok}[1]{\medskip\textbf{#1}\par}
+\newcommand{\odp}[1]{\begin{center}\fbox{\parbox{0.9\textwidth}{\centering #1}}\end{center}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\title{Algebra 1 --- zadanie domowe\\[2pt]\large Rozwiązania}
+\author{Imię Nazwisko, nr albumu \dots}
+\date{Termin oddania: 24.11.2026}
+
+\begin{document}
+\maketitle
+
+%% =====================================================================
+\section*{Zadanie 1}
+\begin{tresc}
+Wyznacz geometryczną interpretację zbioru $\Xi$ na płaszczyźnie $\R^2$:
+\[
+\Xi=\Bigl\{(x,y)\in\R^2:\ \bigl(x^2+y^2<2\ \wedge\ x<1\bigr)\ \vee\ y\geq 10\Bigr\}.
+\]
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+\item Spójnik $\wedge$ (i) odpowiada \textbf{iloczynowi} zbiorów, spójnik $\vee$ (lub) --- \textbf{sumie}:
+ $\{p\wedge q\}=\{p\}\cap\{q\}$, $\ \{p\vee q\}=\{p\}\cup\{q\}$.
+\item $\{(x,y):x^2+y^2<r^2\}$ to \textbf{otwarte koło} o środku $(0,0)$ i promieniu $r$ (bez okręgu brzegowego).
+\item $\{x<c\}$ to \textbf{otwarta półpłaszczyzna} na lewo od prostej $x=c$ (bez prostej);
+ $\{y\geq c\}$ to \textbf{domknięta półpłaszczyzna} nad prostą $y=c$ (razem z prostą).
+\item Pole odcinka koła o promieniu $r$ i kącie środkowym $\theta$: $P=\tfrac12 r^2(\theta-\sin\theta)$.
+\end{itemize}
+\end{teoria}
+
+\krok{Krok 1. Rozbicie na zbiory składowe.}
+Oznaczmy
+\[
+A=\{x^2+y^2<2\},\qquad B=\{x<1\},\qquad C=\{y\geq 10\},
+\qquad\text{wtedy}\qquad \Xi=(A\cap B)\cup C .
+\]
+
+\krok{Krok 2. Zbiór $A\cap B$.}
+$A$ to otwarte koło o środku $(0,0)$ i promieniu $\sqrt2$. Prosta $x=1$ przecina okrąg $x^2+y^2=2$ w punktach
+$1+y^2=2\Rightarrow y=\pm1$, czyli w $(1,1)$ i $(1,-1)$. Warunek $x<1$ odcina więc od koła mniejszy odcinek kołowy
+(cięciwa $x=1$, $|y|\le 1$). Zatem $A\cap B$ to \emph{koło z odciętym prawym odcinkiem}; do zbioru \textbf{nie należą}:
+łuk okręgu, cięciwa $\{x=1,\,|y|<1\}$ ani punkty $(1,\pm1)$ (leżą na okręgu, a $x^2+y^2<2$ jest ostre).
+
+\krok{Krok 3. Zbiór $C$.}
+Domknięta półpłaszczyzna $y\geq10$, razem z prostą $y=10$.
+
+\krok{Krok 4. Rozłączność i wniosek.}
+Dla $(x,y)\in A$ mamy $y^2\le x^2+y^2<2$, więc $|y|<\sqrt2<10$, zatem $A\cap C=\varnothing$. Zbiór $\Xi$ jest więc
+sumą \emph{dwóch rozłącznych} części:
+\odp{$\Xi=\underbrace{\{x^2+y^2<2,\ x<1\}}_{\text{koło o promieniu }\sqrt2\text{ bez odcinka }x\ge1\text{ (bez brzegu)}}
+\ \cup\ \underbrace{\{y\geq10\}}_{\text{domknięta półpłaszczyzna}}$}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+ \draw[->] (-2,0)--(2.1,0) node[right]{$x$}; \draw[->] (0,-1.8)--(0,1.9) node[above]{$y$};
+ \path[fill=blue!25] (45:{sqrt(2)}) arc (45:315:{sqrt(2)}) -- cycle;
+ \draw[dashed,thick,blue!60!black] (45:{sqrt(2)}) arc (45:315:{sqrt(2)}) -- cycle;
+ \draw[dotted] (1,-1.7)--(1,1.7) node[above right]{$x=1$};
+ \fill[white] (1,1) circle (0.04); \draw (1,1) circle (0.04); \fill[white] (1,-1) circle (0.04); \draw (1,-1) circle (0.04);
+ \node[font=\small] at (-0.5,0.5) {$A\cap B$};
+ \node[font=\small,below] at (0,-1.5) {(a) część kołowa};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[scale=0.38]
+ \draw[->] (-4,0)--(4.3,0) node[right]{$x$}; \draw[->] (0,-2)--(0,12.5) node[above]{$y$};
+ \path[fill=blue!25] (0,0) circle ({sqrt(2)});
+ \draw[dashed,blue!60!black] (0,0) circle ({sqrt(2)});
+ \fill[red!20] (-4,10) rectangle (4,12); \draw[very thick,red!70!black] (-4,10)--(4,10);
+ \node[right] at (4,10) {$y=10$}; \node[font=\small] at (0,11.1) {$C$};
+ \node[font=\small,below] at (0,-2.2) {(b) obraz całościowy};
+\end{tikzpicture}
+\end{center}
+
+\krok{Uwagi dodatkowe.}
+Pole części kołowej: pole koła $2\pi$ minus pole odciętego odcinka. Cięciwa leży w odległości $1$ od środka, więc
+$\cos\frac\theta2=\frac1{\sqrt2}$, $\theta=\frac\pi2$ i $P_{\text{odc}}=\frac12\cdot2\,(\frac\pi2-1)=\frac\pi2-1$. Stąd
+$|A\cap B|=2\pi-\bigl(\tfrac\pi2-1\bigr)=\tfrac{3\pi}2+1$.
+Zbiór $\Xi$ jest nieograniczony, nie jest otwarty (punkty prostej $y=10$ należą do $\Xi$, ale nie mają otoczenia w $\Xi$) ani domknięty
+(brakuje mu łuku okręgu i cięciwy).
+
+%% =====================================================================
+\section*{Zadanie 2}
+\begin{tresc}
+Niech $(A_n)$ będzie dowolnym ciągiem zbiorów w $X$. Udowodnij, że
+\[
+\Bigl(\bigcap_{n=1}^{\infty}A_n\Bigr)^{c}=\bigcup_{n=1}^{\infty}A_n^{c}.
+\]
+\end{tresc}
+
+\begin{teoria}
+Niech $A_n\subseteq X$, a dopełnienie $A^c=X\setminus A$.
+\begin{itemize}[leftmargin=*]
+\item $x\in\bigcap_{n}A_n \iff \forall n\in\N\ \ x\in A_n$; \quad $x\in\bigcup_{n}A_n\iff\exists n\in\N\ \ x\in A_n$.
+\item $x\in A^c\iff x\in X\ \wedge\ x\notin A$.
+\item Prawo negacji kwantyfikatorów: $\neg\,\forall n\,p(n)\iff \exists n\,\neg p(n)$.
+\item Równość zbiorów $S=T$ dowodzimy przez dwie inkluzje: $S\subseteq T$ oraz $T\subseteq S$.
+\end{itemize}
+\end{teoria}
+
+\begin{proof}
+\textbf{($\subseteq$)} Niech $x\in\bigl(\bigcap_n A_n\bigr)^c$. Wtedy $x\in X$ i $x\notin\bigcap_nA_n$, czyli
+nieprawda, że $\forall n\ x\in A_n$. Z prawa negacji kwantyfikatorów istnieje $n_0\in\N$ takie, że $x\notin A_{n_0}$.
+Ponieważ $x\in X$, więc $x\in A_{n_0}^c$, a stąd $x\in\bigcup_nA_n^c$.
+
+\textbf{($\supseteq$)} Niech $x\in\bigcup_nA_n^c$. Istnieje $n_0$ z $x\in A_{n_0}^c$, tzn. $x\in X$ i $x\notin A_{n_0}$.
+Zatem nie dla każdego $n$ zachodzi $x\in A_n$, czyli $x\notin\bigcap_nA_n$. Skoro $x\in X$, to
+$x\in\bigl(\bigcap_nA_n\bigr)^c$.
+
+Obie inkluzje zachodzą, więc zbiory są równe.
+\end{proof}
+
+%% =====================================================================
+\section*{Zadanie 3}
+\begin{tresc}
+Udowodnij indukcyjnie wzór na sumę ciągu geometrycznego: $a_1=1$, $a_{n+1}=a_n\cdot q$, $q\in\R$,
+\[
+\sum_{n=1}^{N}a_n=\begin{cases}\dfrac{1-q^N}{1-q}, & q\neq1,\\[2mm] N, & q=1.\end{cases}
+\]
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Zasada indukcji matematycznej.} Jeśli $T(1)$ jest prawdziwe oraz dla każdego $k\ge1$ z $T(k)$ wynika $T(k+1)$,
+ to $T(N)$ jest prawdziwe dla wszystkich $N\in\N$.
+\item Oznaczenie: $S_N=\sum_{n=1}^{N}a_n$; wtedy $S_{N+1}=S_N+a_{N+1}$.
+\end{itemize}
+\textbf{Uwaga o treści.} W pliku z zadaniami wzór rekurencyjny jest zapisany niewyraźnie (\emph{„$a_{n+1}=q_n\cdot q$''}).
+Przyjmuję, że chodzi o $a_{n+1}=a_n\cdot q$, czyli $a_n=q^{n-1}$: tylko wtedy podany wzór na sumę jest prawdziwy
+(dosłowne $a_{n+1}=q^n\cdot q$ dałoby $a_2=q^2$ i już dla $N=2$ sumę $1+q^2\neq\frac{1-q^2}{1-q}=1+q$).
+\end{teoria}
+
+\krok{Krok 1. Jawny wzór na wyraz ciągu: $a_n=q^{n-1}$.}
+Indukcja po $n$. Dla $n=1$: $a_1=1=q^0$. Jeśli $a_n=q^{n-1}$, to $a_{n+1}=a_n\cdot q=q^{n-1}\cdot q=q^{n}$, co jest wzorem dla $n+1$.
+
+\krok{Krok 2. Przypadek $q\neq1$: $S_N=\dfrac{1-q^N}{1-q}$.}
+\emph{Baza} ($N=1$): $S_1=a_1=1$ oraz $\dfrac{1-q^1}{1-q}=1$.
+
+\emph{Założenie indukcyjne:} dla pewnego $N\ge1$ zachodzi $S_N=\dfrac{1-q^N}{1-q}$.
+
+\emph{Krok indukcyjny:} korzystając z kroku 1,
+\[
+S_{N+1}=S_N+a_{N+1}=\frac{1-q^N}{1-q}+q^{N}
+=\frac{1-q^N+q^N(1-q)}{1-q}=\frac{1-q^{N+1}}{1-q}.
+\]
+Wzór jest więc prawdziwy dla $N+1$, a z zasady indukcji dla każdego $N\in\N$.
+
+\krok{Krok 3. Przypadek $q=1$: $S_N=N$.}
+Wtedy $a_n=1^{\,n-1}=1$ dla wszystkich $n$. \emph{Baza:} $S_1=1$. \emph{Krok:} jeśli $S_N=N$, to $S_{N+1}=S_N+a_{N+1}=N+1$.
+Zatem $S_N=N$ dla każdego $N$. \hfill$\blacksquare$
+
+%% =====================================================================
+\section*{Zadanie 4}
+\begin{tresc}
+Niech $M_{ij}=(-1)^{i\cdot j}$, $2\le n\in\N$. Oblicz
+\[
+\prod_{\varpi=2}^{n}M_{\varpi1},\qquad \sum_{\sigma=1}^{8}M_{\sigma\sigma}.
+\]
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}[leftmargin=*]
+\item $(-1)^k=1$ dla $k$ parzystego, $(-1)^k=-1$ dla $k$ nieparzystego; $(-1)^a(-1)^b=(-1)^{a+b}$.
+\item Suma kolejnych liczb: $1+2+\dots+n=\dfrac{n(n+1)}2$, więc $2+3+\dots+n=\dfrac{n(n+1)}2-1$.
+\item $\sigma^2\equiv\sigma \pmod 2$, zatem $(-1)^{\sigma^2}=(-1)^{\sigma}$.
+\item $\varpi,\sigma$ są tu zwykłymi indeksami sumowania/iloczynu (przebiegają liczby naturalne).
+\end{itemize}
+\end{teoria}
+
+\krok{Krok 1. Iloczyn.}
+$M_{\varpi1}=(-1)^{\varpi\cdot1}=(-1)^{\varpi}$, więc
+\[
+\prod_{\varpi=2}^{n}M_{\varpi1}=\prod_{\varpi=2}^{n}(-1)^{\varpi}=(-1)^{2+3+\dots+n}=(-1)^{\frac{n(n+1)}2-1}.
+\]
+
+\krok{Krok 2. Parzystość wykładnika wg reszty $n$ modulo 4.}
+Niech $T_n=\frac{n(n+1)}2$. Wykładnik $T_n-1$ jest parzysty $\iff T_n$ nieparzyste.
+\begin{align*}
+n=4k:&\quad T_n=2k(4k+1)\ \text{parzyste}\ \Rightarrow\ (-1)^{T_n-1}=-1,\\
+n=4k+1:&\quad T_n=(4k+1)(2k+1)\ \text{nieparzyste}\ \Rightarrow\ +1,\\
+n=4k+2:&\quad T_n=(2k+1)(4k+3)\ \text{nieparzyste}\ \Rightarrow\ +1,\\
+n=4k+3:&\quad T_n=(4k+3)(2k+2)\ \text{parzyste}\ \Rightarrow\ -1.
+\end{align*}
+Sprawdzenie dla małych $n$:
+\begin{center}
+\begin{tabular}{@{}c|cccccccc@{}}\toprule
+$n$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\midrule
+$T_n-1$ & 2 & 5 & 9 & 14 & 20 & 27 & 35 & 44\\
+iloczyn & $+1$ & $-1$ & $-1$ & $+1$ & $+1$ & $-1$ & $-1$ & $+1$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\krok{Krok 3. Suma.}
+$M_{\sigma\sigma}=(-1)^{\sigma^2}=(-1)^\sigma$, więc
+\[
+\sum_{\sigma=1}^{8}M_{\sigma\sigma}=(-1)+1+(-1)+1+(-1)+1+(-1)+1=4\cdot(-1+1)=0.
+\]
+
+\odp{$\displaystyle\prod_{\varpi=2}^{n}M_{\varpi1}=(-1)^{\frac{n(n+1)}{2}-1}=
+\begin{cases}+1,& n\equiv1,2\pmod 4,\\-1,& n\equiv0,3\pmod 4,\end{cases}\qquad
+\sum_{\sigma=1}^{8}M_{\sigma\sigma}=0.$}
+
+\end{document}

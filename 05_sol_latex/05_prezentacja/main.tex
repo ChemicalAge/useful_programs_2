@@ -1,0 +1,151 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+\fi
+\usepackage{amsmath,amssymb,graphicx}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\title{Oscylator harmoniczny w fizyce}
+\subtitle{Od sprężyny do rezonansu}
+\author{Imię Nazwisko}
+\institute{Wydział Fizyki}
+\date{\today}
+
+\begin{document}
+
+% 1
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% 2
+\begin{frame}{Plan prezentacji}
+  \frametitle{Plan prezentacji}
+  \tableofcontents
+\end{frame}
+
+\section{Podstawy}
+% 3
+\begin{frame}
+  \frametitle{Dlaczego oscylator?}
+  \begin{itemize}
+    \item Wahadło, sprężyna, obwód LC, drgania atomów w kryształach.
+    \item Każdy układ w pobliżu minimum energii potencjalnej zachowuje się jak oscylator.
+    \item Model punktem wyjścia dla optyki, akustyki i fizyki kwantowej.
+  \end{itemize}
+  \begin{block}{Idea}
+    Siła przywracająca jest proporcjonalna do wychylenia z położenia równowagi.
+  \end{block}
+\end{frame}
+
+% 4
+\begin{frame}
+  \frametitle{Równanie ruchu}
+  Prawo Hooke'a i druga zasada dynamiki Newtona:
+  \[ m\ddot{x} = -kx \quad\Longrightarrow\quad \ddot{x}+\omega_0^2 x=0,\qquad \omega_0=\sqrt{\frac{k}{m}} \]
+  Rozwiązanie ogólne:
+  \[ x(t)=A\cos(\omega_0 t+\varphi),\qquad T=\frac{2\pi}{\omega_0} \]
+  \begin{alertblock}{Uwaga}
+    Prawo Hooke'a obowiązuje tylko dla małych wychyleń!
+  \end{alertblock}
+\end{frame}
+
+% 5
+\begin{frame}
+  \frametitle{Energia oscylatora}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{align*}
+        E_k &= \tfrac12 m\dot{x}^2\\
+        E_p &= \tfrac12 kx^2\\
+        E &= E_k+E_p=\tfrac12 kA^2
+      \end{align*}
+      Energia całkowita jest stała, a $E_k$ i $E_p$ zamieniają się w czasie.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{enumerate}
+        \item W położeniu równowagi: $E_p=0$, $E_k$ maksymalna.
+        \item W punkcie zwrotnym: $E_k=0$, $E_p$ maksymalna.
+        \item Średnie wartości: $\langle E_k\rangle=\langle E_p\rangle=E/2$.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Drgania tłumione}
+% 6
+\begin{frame}
+  \frametitle{Tłumienie}
+  Dodajemy siłę oporu $-b\dot{x}$:
+  \[ \ddot{x}+2\gamma\dot{x}+\omega_0^2x=0,\qquad \gamma=\frac{b}{2m} \]
+  \begin{itemize}
+    \item $\gamma<\omega_0$: drgania słabo tłumione, $x=Ae^{-\gamma t}\cos(\omega t+\varphi)$,
+    \item $\gamma=\omega_0$: tłumienie krytyczne,
+    \item $\gamma>\omega_0$: ruch przetłumiony.
+  \end{itemize}
+  Częstość drgań: $\omega=\sqrt{\omega_0^2-\gamma^2}$.
+\end{frame}
+
+% 7
+\begin{frame}
+  \frametitle{Przebiegi czasowe}
+  \begin{center}
+    \includegraphics[width=0.55\textwidth]{img/oscylacje.png}
+  \end{center}
+  \begin{exampleblock}{Obserwacja}
+    Im większe $\gamma$, tym szybciej maleje amplituda (obwiednia $e^{-\gamma t}$).
+  \end{exampleblock}
+\end{frame}
+
+\section{Rezonans}
+% 8
+\begin{frame}
+  \frametitle{Drgania wymuszone i rezonans}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      Siła wymuszająca $F_0\cos\omega t$:
+      \[ A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+4\gamma^2\omega^2}} \]
+      Maksimum dla $\omega\approx\omega_0$.
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\textwidth]{img/rezonans.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 9
+\begin{frame}
+  \frametitle{Przykład liczbowy}
+  \begin{exampleblock}{Zadanie}
+    Masa $m=0{,}5$ kg na sprężynie o $k=200$ N/m. Oblicz okres drgań.
+  \end{exampleblock}
+  \[ \omega_0=\sqrt{\frac{200}{0{,}5}}=20\ \mathrm{s^{-1}},\qquad T=\frac{2\pi}{\omega_0}\approx 0{,}31\ \mathrm{s} \]
+  \begin{alertblock}{Pamiętaj}
+    Jednostki: $k$ w N/m, $m$ w kg, wtedy $\omega_0$ w s$^{-1}$.
+  \end{alertblock}
+\end{frame}
+
+\section{Podsumowanie}
+% 10
+\begin{frame}
+  \frametitle{Podsumowanie}
+  \begin{enumerate}
+    \item Oscylator harmoniczny opisuje $\ddot{x}+\omega_0^2x=0$.
+    \item Energia całkowita jest zachowana: $E=\tfrac12kA^2$.
+    \item Tłumienie powoduje zanik amplitudy.
+    \item Wymuszenie z częstością bliską $\omega_0$ prowadzi do rezonansu.
+  \end{enumerate}
+  \begin{block}{Dziękuję za uwagę!}
+    Pytania?
+  \end{block}
+\end{frame}
+
+\end{document}

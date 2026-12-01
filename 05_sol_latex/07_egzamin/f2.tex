@@ -1,0 +1,161 @@
+\subsection{Pierwsza zasada termodynamiki. Zasada ekwipartycji energii.}
+\textbf{Pierwsza zasada termodynamiki} to zasada zachowania energii z uwzględnieniem ciepła: zmiana energii wewnętrznej układu jest równa dostarczonemu ciepłu minus praca wykonana przez układ,
+\[ \Delta U=Q-W,\qquad \dd U=\delta Q-p\,\dd V. \]
+Energia wewnętrzna $U$ jest \emph{funkcją stanu} (jej zmiana nie zależy od drogi), natomiast ciepło $Q$ i praca $W$ zależą od przebiegu przemiany (stąd $\delta$ oznacza różniczkę niezupełną). W cyklu $\Delta U=0$, więc $W=Q_{pobr}-Q_{odd}$. Perpetuum mobile pierwszego rodzaju jest niemożliwe.
+
+\textbf{Ciepło właściwe.} Dla gazu doskonałego $U$ zależy tylko od temperatury: $\dd U=nC_V\,\dd T$, a $C_p=C_V+R$. Konsekwencje dla przemian: w izotermie $Q=W$; w adiabacie $\Delta U=-W$; w izochorze $Q=\Delta U$; w izobarze $Q=\Delta U+p\Delta V=nC_p\Delta T$.
+
+\textbf{Zasada ekwipartycji energii.} W stanie równowagi termicznej na każdy kwadratowy (w pędzie lub położeniu) stopień swobody przypada średnio energia $\tfrac12kT$ na cząsteczkę (czyli $\tfrac12RT$ na mol). Dla cząsteczki o $f$ stopniach swobody
+\[ \langle E\rangle=\frac f2kT,\qquad U=\frac f2nRT,\qquad C_V=\frac f2R,\qquad \kappa=\frac{C_p}{C_V}=\frac{f+2}{f}. \]
+Gaz jednoatomowy: $f=3$ ($C_V=\tfrac32R$, $\kappa=\tfrac53$); dwuatomowy w temperaturze pokojowej: $f=5$ (3 translacje + 2 rotacje; $C_V=\tfrac52R$, $\kappa=\tfrac75$); wieloatomowe nieliniowe $f=6$. Każdy oscylator wnosi 2 stopnie swobody (energia kinetyczna i potencjalna). Dla ciał stałych (prawo Dulonga--Petita) $C=3R$.
+
+\textbf{Ograniczenia.} Ekwipartycja jest prawem klasycznym. W niskich temperaturach stopnie swobody „zamarzają'': wzbudzenie rotacji i oscylacji wymaga energii kwantowej $\hbar\omega\gtrsim kT$, dlatego $C_V$ wodoru rośnie schodkowo od $\tfrac32R$ przez $\tfrac52R$ do $\tfrac72R$, a ciepło właściwe ciał stałych spada do zera przy $T\to0$ (Einstein, Debye). To historycznie jeden z argumentów za mechaniką kwantową.
+
+\textbf{Przykład liczbowy.} Ogrzewamy $2$ mole gazu dwuatomowego o $\Delta T=50$ K pod stałym ciśnieniem. $C_V=\tfrac52R$, $C_p=\tfrac72R$: ciepło $Q=nC_p\Delta T=2\cdot29{,}1\cdot50\approx2910$ J, zmiana energii wewnętrznej $\Delta U=nC_V\Delta T\approx2078$ J, praca wykonana przez gaz $W=nR\Delta T\approx831$ J; sprawdzenie: $Q=\Delta U+W$. Udział pracy w dostarczonym cieple to $R/C_p=2/7\approx29\%$. Równipartycja pozwala też oszacować prędkość średnią kwadratową cząsteczek $v_{kw}=\sqrt{3kT/m}$ ($\approx517$ m/s dla N$_2$ w 300 K).
+
+\subsection{Druga zasada termodynamiki. Ciepło zredukowane, entropia.}
+\textbf{Sformułowania II zasady.} \emph{Clausiusa:} ciepło nie przepływa samorzutnie od ciała zimniejszego do cieplejszego. \emph{Kelvina--Plancka:} nie istnieje cykliczny silnik, który pobierając ciepło z jednego zbiornika zamieniałby je w całości w pracę (niemożliwe perpetuum mobile II rodzaju). Sprawność silnika cieplnego $\eta=W/Q_g=1-Q_d/Q_g$. \emph{Twierdzenie Carnota:} żaden silnik pracujący między temperaturami $T_g>T_d$ nie ma większej sprawności niż odwracalny cykl Carnota,
+\[ \eta\le\eta_C=1-\frac{T_d}{T_g}. \]
+
+\textbf{Ciepło zredukowane i twierdzenie Clausiusa.} Ciepło zredukowane to $\delta Q/T$. Dla dowolnego cyklu
+\[ \oint\frac{\delta Q}{T}\le0, \]
+z równością dla cykli odwracalnych. Z tego wynika, że dla przemian odwracalnych całka $\int\delta Q_{rev}/T$ nie zależy od drogi, więc definiuje funkcję stanu -- \textbf{entropię}:
+\[ \dd S=\frac{\delta Q_{rev}}{T},\qquad S_2-S_1=\int_1^2\frac{\delta Q_{rev}}{T}. \]
+W przemianie nieodwracalnej $\dd S>\delta Q/T$. Dla \emph{układu izolowanego} $\Delta S\ge0$: entropia rośnie w procesach nieodwracalnych i jest maksymalna w stanie równowagi.
+
+\textbf{Przykłady.} Gaz doskonały: $\Delta S=nC_V\ln\dfrac{T_2}{T_1}+nR\ln\dfrac{V_2}{V_1}$; swobodne rozprężanie od $V_1$ do $V_2$ ($Q=W=0$) daje $\Delta S=nR\ln(V_2/V_1)>0$. Wyrównywanie temperatur dwóch ciał: $\Delta S=\delta Q\big(\tfrac1{T_d}-\tfrac1{T_g}\big)>0$. Przemiana fazowa: $\Delta S=L/T$.
+
+\textbf{Interpretacja statystyczna (Boltzmann):} $S=k\ln\Omega$, gdzie $\Omega$ -- liczba mikrostanów odpowiadających danemu makrostanowi; entropia mierzy „nieuporządkowanie''. II zasada wyznacza kierunek czasu (strzałkę czasu). Uzupełnia ją III zasada (Nernst): $S\to0$ przy $T\to0$, więc zera bezwzględnego nie można osiągnąć w skończonej liczbie operacji.
+
+\textbf{Przykłady.} Silnik pracujący między $T_g=500$ K i $T_d=300$ K ma maksymalną sprawność $\eta_C=1-300/500=40\%$; rzeczywiste silniki mają mniej z powodu nieodwracalności. Przepływ ciepła $Q=1000$ J ze zbiornika $400$ K do $300$ K zwiększa entropię o $\Delta S=Q\big(\tfrac1{300}-\tfrac1{400}\big)\approx0{,}83$ J/K $>0$, więc proces odwrotny jest niemożliwy. Dla \emph{chłodziarki} maksymalny współczynnik wydajności $\varepsilon_C=\dfrac{T_d}{T_g-T_d}$. Entropia pozwala też określić kierunek reakcji i przemian fazowych: przy topnieniu lodu $\Delta S=L/T=334\ \mathrm{J/g}/273\ \mathrm{K}\approx1{,}22\ \mathrm{J/(g\,K)}$.
+
+\subsection{Siły spójności: napięcie powierzchniowe, włoskowatość. Ruchy Browna.}
+\textbf{Siły spójności} (kohezji) działają między cząsteczkami tej samej cieczy, siły przylegania (adhezji) -- między cieczą a ciałem stałym. Cząsteczki w warstwie powierzchniowej mają „niedomiar'' sąsiadów, więc na powierzchni gromadzi się dodatkowa energia.
+
+\textbf{Napięcie powierzchniowe:}
+\[ \sigma=\frac{F}{l}=\frac{\dd E}{\dd S}\qquad[\mathrm{N/m}=\mathrm{J/m^2}], \]
+czyli siła działająca stycznie do powierzchni na jednostkę długości brzegu lub energia potrzebna do powiększenia powierzchni o jednostkę (woda w $20^\circ$C: $\approx0{,}073$ N/m; maleje z temperaturą). Powierzchnia dąży do minimum, stąd kulisty kształt kropli. Nadciśnienie w kropli o promieniu $R$ (wzór Laplace'a): $\Delta p=\dfrac{2\sigma}{R}$, w bańce mydlanej (dwie powierzchnie) $\Delta p=\dfrac{4\sigma}{R}$.
+
+\textbf{Zwilżanie i włoskowatość.} Kąt zwilżania $\theta$ między powierzchnią cieczy a ścianką zależy od stosunku adhezji do kohezji (woda--szkło: $\theta<90^\circ$, ciecz wznosi się, menisk wklęsły; rtęć--szkło: $\theta>90^\circ$, ciecz opada, menisk wypukły). W rurce kapilarnej o promieniu $r$ wysokość podniesienia (prawo Jurina) wynika z równowagi siły napięcia powierzchniowego $2\pi r\sigma\cos\theta$ i ciężaru słupa:
+\[ h=\frac{2\sigma\cos\theta}{\rho gr}. \]
+Zjawisko odpowiada za podciąganie wody w glebie, papierze i roślinach.
+
+\textbf{Ruchy Browna.} Zaobserwowane przez Browna (1827): chaotyczne ruchy drobnych cząstek zawieszonych w cieczy, wynikające z nieskompensowanych zderzeń z cząsteczkami ośrodka -- bezpośredni dowód istnienia atomów i cząsteczek. Teoria Einsteina (1905) i Smoluchowskiego: średni kwadrat przemieszczenia rośnie liniowo z czasem,
+\[ \langle x^2\rangle=2Dt,\qquad D=\frac{kT}{6\pi\eta r}\quad(\text{Stokes--Einstein}). \]
+Perrin, mierząc $\langle x^2\rangle$, wyznaczył stałą Avogadra. Ruch opisuje równanie Langevina; to prototyp procesu dyfuzji (błądzenie przypadkowe).
+
+\subsection{Zjawiska transportu w gazach: dyfuzja, przewodnictwo cieplne, lepkość, przewodnictwo elektryczne.}
+\textbf{Podstawa:} w gazie cząsteczki poruszają się chaotycznie ze średnią prędkością $\bar v=\sqrt{8kT/\pi m}$ i zderzają się, przebywając średnio drogę swobodną
+\[ \lambda=\frac{1}{\sqrt2\,\pi d^2n}\ \propto\ \frac1p\quad(\text{przy stałym }T). \]
+Zjawiska transportu to przenoszenie masy, energii, pędu lub ładunku z obszarów o większej do obszarów o mniejszej wartości danej wielkości, spowodowane przez ruch cząsteczek. W najprostszym modelu każdy z współczynników jest rzędu $\tfrac13\bar v\lambda$ pomnożonego przez odpowiednią „pojemność''.
+\begin{itemize}
+\item \emph{Dyfuzja} (transport masy) -- prawo Ficka: strumień cząsteczek $J=-D\,\dfrac{\dd n}{\dd x}$, współczynnik dyfuzji $D=\tfrac13\bar v\lambda$.
+\item \emph{Przewodnictwo cieplne} (transport energii) -- prawo Fouriera: $j_q=-\kappa\,\dfrac{\dd T}{\dd x}$, $\kappa=\tfrac13\rho c_V\bar v\lambda$.
+\item \emph{Lepkość} (transport pędu) -- prawo Newtona: naprężenie styczne $\tau=-\eta\,\dfrac{\dd v_x}{\dd y}$, $\eta=\tfrac13\rho\bar v\lambda$.
+\item \emph{Przewodnictwo elektryczne} (transport ładunku): $\vec j=\sigma\vec E$ (prawo Ohma w postaci lokalnej); dla jonów w gazie $\sigma=ne\mu$, a ruchliwość $\mu=e\tau/m$ zależy od czasu między zderzeniami.
+\end{itemize}
+
+\textbf{Wnioski.} Ponieważ $\rho\propto n$ a $\lambda\propto1/n$, lepkość i przewodnictwo cieplne gazu są \emph{niezależne od ciśnienia} (aż do bardzo małych ciśnień, gdy $\lambda$ przekracza rozmiary naczynia) i rosną z temperaturą jak $\sqrt T$, w przeciwieństwie do cieczy. Współczynniki są powiązane: $\kappa=\eta c_V$ (do czynnika rzędu jedności). Współczynnik dyfuzji maleje z ciśnieniem jak $1/p$. Przykłady: rozchodzenie się zapachu, wyrównywanie temperatury, hamowanie lotek w gazie, prąd w lampach gazowych.
+
+\textbf{Przykład liczbowy.} Dla powietrza w warunkach normalnych: średnica cząsteczki $d\approx3{,}7\cdot10^{-10}$ m, koncentracja $n\approx2{,}7\cdot10^{25}\ \mathrm{m^{-3}}$, więc $\lambda\approx6\cdot10^{-8}$ m. Prędkość średnia N$_2$ w $300$ K: $\bar v=\sqrt{8kT/\pi m}\approx476$ m/s. Czas między zderzeniami $\tau\approx\lambda/\bar v\approx1{,}3\cdot10^{-10}$ s (ok. $8\cdot10^{9}$ zderzeń na sekundę), współczynnik dyfuzji $D\approx\tfrac13\bar v\lambda\approx10^{-5}\ \mathrm{m^2/s}$ (zgodnie z rzędem wielkości danych: $2\cdot10^{-5}$). Przy ciśnieniu $10^{-3}$ Pa droga swobodna ($\sim$ m) przekracza rozmiary naczynia i przewodnictwo cieplne zaczyna zależeć od ciśnienia (próżnia, manometr Piraniego).
+
+\subsection{Potencjał elektryczny, natężenie pola elektrycznego. Strumień pola elektrycznego. Prawo Gaussa.}
+\textbf{Prawo Coulomba:} siła między ładunkami punktowymi $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}$. \textbf{Natężenie pola} elektrycznego to siła na jednostkowy ładunek próbny: $\vec E=\vec F/q$; dla ładunku punktowego $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$. Obowiązuje zasada superpozycji: $\vec E=\sum\vec E_i$.
+
+\textbf{Potencjał elektryczny} to energia potencjalna na jednostkę ładunku, $\varphi=E_p/q$; pole elektrostatyczne jest zachowawcze:
+\[ \vec E=-\nabla\varphi,\qquad \varphi(r)=\frac{Q}{4\pi\varepsilon_0r},\qquad U_{AB}=\varphi_A-\varphi_B=\int_A^B\vec E\cdot\dd\vec l. \]
+Praca przy przenoszeniu ładunku $q$: $W=q\,U_{AB}$. Powierzchnie ekwipotencjalne są prostopadłe do linii sił.
+
+\textbf{Strumień pola elektrycznego} przez powierzchnię $S$: $\Phi_E=\int_S\vec E\cdot\dd\vec S$ (liczba linii sił przechodzących przez powierzchnię).
+
+\textbf{Prawo Gaussa:} strumień przez dowolną powierzchnię zamkniętą jest proporcjonalny do ładunku w jej wnętrzu,
+\[ \oint_S\vec E\cdot\dd\vec S=\frac{Q_{wew}}{\varepsilon_0}. \]
+Pozwala łatwo wyznaczać pola o dużej symetrii:
+\begin{itemize}
+\item naładowana kula (poza nią): $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$; wewnątrz przewodnika $E=0$, ładunek na powierzchni;
+\item nieskończona płaszczyzna o gęstości powierzchniowej $\sigma$: $E=\dfrac{\sigma}{2\varepsilon_0}$; kondensator płaski: $E=\dfrac{\sigma}{\varepsilon_0}$, $U=Ed$;
+\item nieskończony naładowany pręt o gęstości liniowej $\lambda$: $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$.
+\end{itemize}
+Gęstość energii pola $u=\tfrac12\varepsilon_0E^2$. Prawo Gaussa jest równoważne prawu Coulomba i jednym z równań Maxwella ($\nabla\cdot\vec E=\rho/\varepsilon_0$).
+
+\subsection{Dielektryk w polu elektrycznym. Polaryzacja dielektryka. Zjawiska elektrostrykcji i piezoelektryczności. Ferroelektryki. Pojemność kondensatora z dielektrykiem.}
+\textbf{Dielektryk} to izolator, w którym nie ma swobodnych nośników ładunku. W polu elektrycznym ulega \emph{polaryzacji}: powstają lub orientują się momenty dipolowe. W dielektrykach niepolarnych dipole są \emph{indukowane} (przesunięcie chmury elektronowej względem jąder), w polarnych (np. woda) cząsteczki mają trwałe momenty, które pole częściowo orientuje wbrew ruchom cieplnym (polaryzacja orientacyjna, $\propto1/T$).
+
+\textbf{Polaryzacja} $\vec P$ to moment dipolowy jednostki objętości; dla dielektryków liniowych
+\[ \vec P=\varepsilon_0\chi\vec E,\qquad \varepsilon_r=1+\chi,\qquad \vec D=\varepsilon_0\vec E+\vec P=\varepsilon_0\varepsilon_r\vec E. \]
+Związane ładunki powierzchniowe $\sigma_p=\vec P\cdot\hat n$ wytwarzają pole przeciwne do zewnętrznego, więc pole w dielektryku jest osłabione: $E=E_0/\varepsilon_r$. Prawo Gaussa dla wektora indukcji: $\oint\vec D\cdot\dd\vec S=Q_{swob}$.
+
+\textbf{Pojemność kondensatora} $C=Q/U$. Dla kondensatora płaskiego z dielektrykiem wypełniającym całą przestrzeń między okładkami
+\[ C=\varepsilon_r\varepsilon_0\frac{S}{d}=\varepsilon_rC_0,\qquad W=\tfrac12CU^2=\tfrac12\frac{Q^2}{C}. \]
+Dielektryk zwiększa pojemność $\varepsilon_r$ razy (woda $\approx80$, powietrze $\approx1$) i podnosi wytrzymałość na przebicie.
+
+\textbf{Elektrostrykcja} to odkształcenie dielektryka proporcjonalne do $E^2$ (występuje we wszystkich dielektrykach, zmiana znaku pola nie zmienia znaku odkształcenia). \textbf{Piezoelektryczność}: w kryształach bez środka symetrii (kwarc, PZT) odkształcenie mechaniczne wywołuje polaryzację (efekt prosty), a pole elektryczne -- odkształcenie liniowe w $E$ (efekt odwrotny); zastosowania: rezonatory kwarcowe, zapalniki, przetworniki ultradźwięków.
+
+\textbf{Ferroelektryki} (np. BaTiO$_3$, sól Seignette'a) mają spontaniczną polaryzację poniżej temperatury Curie $T_C$, strukturę domenową, nieliniową zależność $P(E)$ z pętlą histerezy oraz bardzo dużą przenikalność; powyżej $T_C$ przechodzą w fazę paraelektryczną, $\varepsilon\propto1/(T-T_C)$ (prawo Curie--Weissa).
+
+\subsection{Klasyczny model przewodnictwa elektrycznego.}
+\textbf{Model Drudego} (1900) traktuje elektrony przewodnictwa w metalu jak gaz klasyczny cząstek swobodnych, które zderzają się z jonami sieci; po każdym zderzeniu ich ruch jest „zerowany'', a średni czas między zderzeniami to czas relaksacji $\tau$. Jony są nieruchomym tłem.
+
+\textbf{Wyprowadzenie prawa Ohma.} Równanie ruchu elektronu w polu $\vec E$ z siłą „tarcia'' wynikającą ze zderzeń:
+\[ m\frac{\dd\vec v}{\dd t}=-e\vec E-\frac{m\vec v}{\tau}\ \Longrightarrow\ \vec v_d=-\frac{e\tau}{m}\vec E\quad(\text{stan ustalony}). \]
+Gęstość prądu $\vec j=-ne\vec v_d$, zatem
+\[ \vec j=\sigma\vec E,\qquad \sigma=\frac{ne^2\tau}{m}=ne\mu,\qquad \mu=\frac{e\tau}{m}, \]
+gdzie $\sigma$ -- przewodnictwo, $\mu$ -- ruchliwość elektronów. Dla przewodnika o długości $l$ i przekroju $S$ daje to $R=\rho l/S$ i $I=U/R$. Prędkość unoszenia jest mała ($\sim10^{-4}\,\mathrm{m/s}$), choć sygnał rozchodzi się z prędkością bliską $c$.
+
+\textbf{Przewodnictwo cieplne i prawo Wiedemanna--Franza.} Ten sam model daje przewodnictwo cieplne elektronów $\kappa$ i stosunek $\kappa/\sigma=LT$ z liczbą Lorenza $L=\tfrac32(k/e)^2$ (lub $3(k/e)^2$ według pełniejszego rachunku) -- zgodność z doświadczeniem ($\approx2{,}4\cdot10^{-8}\,\mathrm{W\,\Omega\,K^{-2}}$) jest efektem skompensowania dwóch błędów.
+
+\textbf{Efekt Halla:} w polu $B$ prostopadłym do prądu powstaje napięcie poprzeczne, a stała Halla $R_H=-1/(ne)$ pozwala wyznaczyć koncentrację i znak nośników.
+
+\textbf{Ograniczenia modelu:} przewiduje opór $\rho\propto\sqrt T$ (doświadczenie: $\propto T$), wymaga ciepła właściwego elektronów $\tfrac32k$ na elektron (nieobserwowanego), nie tłumaczy półprzewodników, izolatorów ani nadprzewodnictwa. Poprawia go model Sommerfelda (elektrony jako gaz Fermiego) i teoria pasmowa.
+
+\textbf{Przykład liczbowy.} Dla miedzi $n=8{,}5\cdot10^{28}\ \mathrm{m^{-3}}$ i $\tau\approx2{,}5\cdot10^{-14}$ s: $\sigma=ne^2\tau/m\approx6\cdot10^{7}$ S/m (doświadczenie: $5{,}96\cdot10^7$), ruchliwość $\mu=e\tau/m\approx4\cdot10^{-3}\ \mathrm{m^2/(V\,s)}$. Prędkość unoszenia przy $I=1$ A w przewodzie o przekroju $1\ \mathrm{mm^2}$: $v_d=I/(neS)\approx7{,}4\cdot10^{-5}$ m/s, podczas gdy średnia prędkość chaotyczna (fermiego) elektronów $\sim10^6$ m/s. Droga swobodna $\lambda=v\tau\sim$ kilkadziesiąt nm. Temperaturowa zależność oporu w metalach wynika ze wzrostu liczby zderzeń z drgającymi jonami ($\tau^{-1}\propto T$).
+
+\subsection{Prawo Ohma. Siła elektromotoryczna. Reguły Kirchhoffa. Praca i moc prądu.}
+\textbf{Natężenie prądu} $I=\dd q/\dd t$. \textbf{Prawo Ohma:} natężenie prądu w przewodniku jest proporcjonalne do napięcia,
+\[ I=\frac UR,\qquad R=\rho\frac lS,\qquad \rho(T)=\rho_0[1+\alpha(T-T_0)]. \]
+Połączenia: szeregowe $R=\sum R_i$, równoległe $1/R=\sum1/R_i$.
+
+\textbf{Siła elektromotoryczna} (SEM) źródła to praca sił zewnętrznych na jednostkę ładunku przeniesionego przez źródło, $\varepsilon=W/q$. Napięcie na zaciskach źródła o oporze wewnętrznym $r$ obciążonego oporem $R$:
+\[ I=\frac{\varepsilon}{R+r},\qquad U=\varepsilon-Ir. \]
+
+\textbf{Reguły Kirchhoffa} dla obwodów rozgałęzionych:
+\begin{enumerate}
+\item \emph{I (węzłowa):} suma natężeń prądów wpływających do węzła jest równa sumie wypływających, $\sum I_k=0$ (zachowanie ładunku).
+\item \emph{II (oczkowa):} w zamkniętym oczku $\sum\varepsilon_k=\sum I_kR_k$ (zachowanie energii, potencjał jest jednowartościowy).
+\end{enumerate}
+Metoda: oznaczyć prądy i zwroty obchodzenia oczek, zapisać $n-1$ równań węzłowych i tyle oczkowych, aby uzyskać układ równań liniowych na nieznane prądy.
+
+\textbf{Praca i moc prądu.} Praca $W=UIt$, moc $P=UI=I^2R=U^2/R$. Prawo Joule'a--Lenza: wydzielone ciepło $Q=I^2Rt$. Moc oddawana do odbiornika $P=\varepsilon^2R/(R+r)^2$ jest największa dla $R=r$ (dopasowanie), przy sprawności 50\%; ogólnie $\eta=R/(R+r)$. Przykład: bezpiecznik, grzałka, straty przesyłu rosną jak $I^2$, dlatego energię przesyła się wysokim napięciem.
+
+\textbf{Przykład.} Ogniwo $\varepsilon=12$ V, $r=0{,}5\ \Omega$ obciążone $R=5{,}5\ \Omega$: $I=\varepsilon/(R+r)=2$ A, napięcie na zaciskach $U=11$ V, moc w odbiorniku $22$ W, moc strat w źródle $2$ W, sprawność $\eta=R/(R+r)\approx92\%$. Zwarcie ($R=0$) daje prąd $I=\varepsilon/r=24$ A. Dla układu z dwoma oczkami zapisujemy np. $I_1=I_2+I_3$ oraz $\varepsilon_1=I_1R_1+I_3R_3$, $\varepsilon_2=I_2R_2-I_3R_3$; ujemna wartość prądu oznacza przeciwny zwrot niż założony. Moc tracona w linii przesyłowej $\Delta P=I^2R_l=(P/U)^2R_l$ maleje z kwadratem napięcia, co uzasadnia sieci wysokiego napięcia.
+
+\subsection{Prawo Ampère'a; oddziaływanie dwóch przewodników z prądem. Indukcja elektromagnetyczna; prawo Faradaya.}
+\textbf{Prawo Ampère'a:} cyrkulacja indukcji magnetycznej po krzywej zamkniętej jest proporcjonalna do prądu przez nią obejmowanego,
+\[ \oint\vec B\cdot\dd\vec l=\mu_0I. \]
+Przykłady: długi prosty przewód $B=\dfrac{\mu_0I}{2\pi r}$ (linie sił są okręgami); solenoid $B=\mu_0nI$ (n -- zwoje na jednostkę długości); toroid. Ogólnie pole dowolnego przewodnika opisuje prawo Biota--Savarta.
+
+\textbf{Siła na przewodnik z prądem w polu magnetycznym:} $\vec F=I\vec l\times\vec B$ (z siły Lorentza $q\vec v\times\vec B$). \textbf{Oddziaływanie dwóch równoległych przewodników} w odległości $d$: prąd $I_1$ wytwarza pole $B_1=\mu_0I_1/2\pi d$ w miejscu drugiego, więc na odcinek $l$ przewodu drugiego działa siła
+\[ F=\frac{\mu_0I_1I_2}{2\pi d}\,l. \]
+Prądy zgodne się przyciągają, przeciwne odpychają; na tym oparto dawną definicję ampera.
+
+\textbf{Indukcja elektromagnetyczna.} Faraday (1831) stwierdził, że zmiana strumienia magnetycznego $\Phi_B=\int\vec B\cdot\dd\vec S$ przez obwód wywołuje w nim SEM,
+\[ \varepsilon=-\frac{\dd\Phi_B}{\dd t}. \]
+Znak „$-$'' to \emph{reguła Lenza}: prąd indukowany ma taki kierunek, że jego pole przeciwdziała zmianie strumienia (zachowanie energii). Przykłady: ramka o polu $S$ wirująca z prędkością $\omega$ w polu $B$: $\varepsilon=BS\omega\sin\omega t$ (prądnica); przewodnik o długości $l$ poruszany z prędkością $v$ prostopadle do pola: $\varepsilon=Blv$; transformator $U_2/U_1=n_2/n_1$.
+
+\textbf{Samoindukcja:} $\Phi=LI$, $\varepsilon=-L\,\dd I/\dd t$, indukcyjność solenoidu $L=\mu_0n^2lS$, energia pola $W=\tfrac12LI^2$. Zjawiska te wykorzystują prądnice, transformatory, hamulce wiroprądowe i kuchenki indukcyjne.
+
+\textbf{Przykłady liczbowe.} Dwa równoległe przewody w odległości $1$ m z prądami $1$ A działają na siebie siłą $2\cdot10^{-7}$ N na metr długości. Solenoid o $n=1000\ \mathrm{m^{-1}}$ i $I=2$ A: $B=\mu_0nI\approx2{,}5$ mT. Ramka o $N=100$ zwojach i $S=0{,}01\ \mathrm{m^2}$ wirująca z częstotliwością $50$ Hz w polu $B=0{,}5$ T generuje SEM o amplitudzie $\varepsilon_{max}=NBS\omega\approx157$ V. Magnes spadający w rurze miedzianej porusza się wolno, bo prądy wirowe indukowane w rurze wywołują siłę hamującą (reguła Lenza). Prawo Faradaya i reguła Lenza zapewniają zasadę zachowania energii: praca zewnętrzna zamienia się w energię elektryczną.
+
+\subsection{Materia w polu magnetycznym. Diamagnetyki, paramagnetyki, ferromagnetyki.}
+\textbf{Wielkości:} namagnesowanie $\vec M$ (moment magnetyczny jednostki objętości), natężenie pola $\vec H$, indukcja $\vec B$:
+\[ \vec B=\mu_0(\vec H+\vec M),\qquad \vec M=\chi_m\vec H,\qquad \mu_r=1+\chi_m. \]
+Źródłem magnetyzmu materii są orbitalne i spinowe momenty magnetyczne elektronów (moment Bohra $\mu_B=e\hbar/2m_e$).
+\begin{itemize}
+\item \textbf{Diamagnetyki} ($\chi_m<0$, $|\chi_m|\sim10^{-5}$): atomy nie mają trwałego momentu; pole indukuje momenty skierowane przeciwnie do pola (reguła Lenza), więc ciało jest lekko wypychane z pola. Niezależne od temperatury. Przykłady: woda, miedź, bizmut, gazy szlachetne. Nadprzewodnik jest diamagnetykiem doskonałym ($\chi_m=-1$, efekt Meissnera).
+\item \textbf{Paramagnetyki} ($\chi_m>0$, $\sim10^{-5}$--$10^{-3}$): atomy mają trwałe momenty, które pole częściowo porządkuje wbrew ruchom cieplnym; prawo Curie $\chi_m=C/T$. Przykłady: aluminium, tlen, sole metali przejściowych. Ciało jest wciągane do obszaru silniejszego pola.
+\item \textbf{Ferromagnetyki} ($\chi_m\sim10^2$--$10^6$, silnie nieliniowe): Fe, Co, Ni, gadolin. Oddziaływanie wymiany porządkuje momenty równolegle w obszarach zwanych domenami Weissa (spontaniczne namagnesowanie); pole porządkuje i powiększa domeny. Charakterystyczna jest \emph{pętla histerezy} $B(H)$: remanencja $B_r$, koercja $H_c$, straty proporcjonalne do pola pętli. Materiały miękkie (wąska pętla; rdzenie transformatorów) i twarde (szeroka; magnesy trwałe). Powyżej temperatury Curie $T_C$ (Fe: 1043 K) przechodzą w paramagnetyk, $\chi_m=C/(T-T_C)$.
+\end{itemize}
+Są też \emph{antyferromagnetyki} (momenty sąsiadów antyrównoległe, suma zerowa) i \emph{ferrimagnetyki} (ferryty: antyrównoległe, lecz nierówne momenty, mały opór; stosowane w technice wysokich częstotliwości).
+
+\textbf{Wartości i szczegóły.} Susceptybilności: woda $\chi_m\approx-9\cdot10^{-6}$, bizmut $-1{,}7\cdot10^{-4}$, aluminium $+2{,}2\cdot10^{-5}$, żelazo $\mu_r\sim10^3$--$10^5$. Temperatury Curie: Fe $1043$ K, Co $1388$ K, Ni $631$ K, Gd $292$ K. Paramagnetyzm opisuje funkcja Langevina; w słabych polach $M=\dfrac{N\mu^2\mu_0}{3kT}H$ (stąd prawo Curie $\chi=C/T$). Namagnesowanie ferromagnetyka zachodzi przez przesuwanie ścian domen (nieodwracalne skoki -- szum Barkhausena) i obrót momentów; rozmiary domen to $\sim1$--$100\ \mu$m. Magnesy neodymowe ($\mathrm{Nd_2Fe_{14}B}$) mają remanencję $\approx1{,}3$ T. Rdzenie transformatorów wykonuje się z materiałów magnetycznie miękkich, by zmniejszyć straty histerezowe.
+

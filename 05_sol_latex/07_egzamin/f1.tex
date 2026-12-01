@@ -1,0 +1,169 @@
+\subsection{Zasady dynamiki Newtona. Pęd. Zasada zachowania pędu.}
+\textbf{Zasady dynamiki} (obowiązują w inercjalnych układach odniesienia):
+\begin{enumerate}
+\item \emph{I zasada (bezwładności):} jeśli na ciało nie działa siła wypadkowa (lub działające siły się równoważą), to ciało pozostaje w spoczynku albo porusza się ruchem jednostajnym prostoliniowym.
+\item \emph{II zasada:} szybkość zmiany pędu ciała jest równa sile wypadkowej,
+\[ \vec F=\frac{\dd\vec p}{\dd t},\qquad \vec p=m\vec v,\qquad \text{dla } m=\text{const:}\ \ \vec F=m\vec a. \]
+\item \emph{III zasada (akcji i reakcji):} jeśli ciało A działa na ciało B siłą $\vec F_{AB}$, to B działa na A siłą $\vec F_{BA}=-\vec F_{AB}$; siły te mają ten sam kierunek, przeciwne zwroty i są przyłożone do różnych ciał.
+\end{enumerate}
+\textbf{Pęd i popęd siły.} Pęd $\vec p=m\vec v$ jest wielkością wektorową o jednostce $\mathrm{kg\,m/s}$. Zmiana pędu jest równa popędowi siły: $\Delta\vec p=\int_{t_1}^{t_2}\vec F\,\dd t$ (przy stałej sile $\Delta \vec p=\vec F\Delta t$), co tłumaczy np. rolę strefy zgniotu w samochodzie.
+
+\textbf{Zasada zachowania pędu.} Dla układu $N$ ciał $\vec P=\sum_i\vec p_i$. Siły wewnętrzne występują w parach akcja--reakcja, więc się znoszą i
+\[ \frac{\dd\vec P}{\dd t}=\vec F_{\text{zew}}. \]
+Dla układu izolowanego (lub gdy $\vec F_{\text{zew}}=0$) $\vec P=\text{const}$. Zasada wynika z jednorodności przestrzeni (twierdzenie Noether) i jest spełniona także w fizyce relatywistycznej i kwantowej. Równoważnie: środek masy $\vec R=\frac{1}{M}\sum m_i\vec r_i$ spełnia $M\ddot{\vec R}=\vec F_{\text{zew}}$.
+
+\textbf{Zderzenia.} W każdym zderzeniu pęd jest zachowany. W zderzeniu \emph{sprężystym} zachowana jest też energia kinetyczna; dla zderzenia centralnego
+\[ v_1'=\frac{(m_1-m_2)v_1+2m_2v_2}{m_1+m_2},\qquad v_2'=\frac{(m_2-m_1)v_2+2m_1v_1}{m_1+m_2}. \]
+W zderzeniu \emph{całkowicie niesprężystym} ciała poruszają się razem: $v'=\frac{m_1v_1+m_2v_2}{m_1+m_2}$, a część energii kinetycznej zamienia się na ciepło i deformację.
+
+\textbf{Przykład: ruch rakiety.} Rakieta wyrzuca gaz z prędkością $u$ względem siebie; z zachowania pędu $m\,\dd v=-u\,\dd m$, stąd wzór Ciołkowskiego $\Delta v=u\ln(m_0/m_k)$.
+
+\subsection{Inercjalne i nieinercjalne układy odniesienia. Siły bezwładności.}
+\textbf{Układ inercjalny} to układ, w którym spełniona jest I zasada dynamiki; każdy układ poruszający się względem inercjalnego ruchem jednostajnym prostoliniowym też jest inercjalny (zasada względności Galileusza). Prawa mechaniki mają w nich tę samą postać, a przejście między nimi opisują transformacje Galileusza $\vec r'=\vec r-\vec V t$.
+
+\textbf{Układ nieinercjalny} porusza się względem inercjalnego z przyspieszeniem (liniowym lub kątowym). Aby stosować w nim II zasadę dynamiki, wprowadza się \emph{siły bezwładności} (siły pozorne), które nie wynikają z oddziaływania z innymi ciałami:
+\[ m\vec a'=\vec F+\vec F_{b}. \]
+\begin{itemize}
+\item \emph{Układ przyspieszający liniowo} z przyspieszeniem $\vec a_0$: $\vec F_b=-m\vec a_0$ (np. odchylenie wahadła w hamującym pociągu, pozorna zmiana ciężaru w windzie: $N=m(g+a)$).
+\item \emph{Układ obracający się} ze stałą prędkością kątową $\vec\omega$: siła odśrodkowa $\vec F_{od}=m\omega^2\vec r_\perp$ (od osi obrotu) oraz siła Coriolisa $\vec F_C=-2m\,\vec\omega\times\vec v'$, działająca tylko na ciała poruszające się w układzie obracającym się, prostopadle do prędkości. Przy zmiennym $\omega$ dochodzi siła Eulera $-m\dot{\vec\omega}\times\vec r$.
+\end{itemize}
+Ogólny związek przyspieszeń: $\vec a=\vec a'+\vec a_0+2\vec\omega\times\vec v'+\vec\omega\times(\vec\omega\times\vec r')+\dot{\vec\omega}\times\vec r'$.
+
+\textbf{Własności i przykłady.} Siły bezwładności są proporcjonalne do masy ciała (stąd związek z zasadą równoważności masy bezwładnej i grawitacyjnej), nie mają reakcji (nie spełniają III zasady) i znikają w układzie inercjalnym. Skutki siły Coriolisa: skręcanie cyklonów (na półkuli północnej przeciwnie do ruchu wskazówek zegara), podmywanie prawych brzegów rzek na północy, wahadło Foucaulta. Siła odśrodkowa powoduje spłaszczenie Ziemi i zależność przyspieszenia ziemskiego od szerokości geograficznej: $g(\varphi)\approx g_0-\omega^2R\cos^2\varphi$.
+
+\textbf{Przykłady liczbowe.} Pasażer o masie $m$ w windzie przyspieszającej w górę z przyspieszeniem $a$ działa na podłogę siłą $N=m(g+a)$; w swobodnym spadku $N=0$ (nieważkość) -- lokalnie nie można odróżnić pola grawitacyjnego od przyspieszenia (zasada równoważności Einsteina). Odchylenie ciała spadającego swobodnie z wysokości $h$ na wschód wskutek siły Coriolisa: $d=\tfrac13\,\omega g\cos\varphi\,t^3$, $t=\sqrt{2h/g}$; dla $h=100$ m, $\varphi=52^\circ$ ($\omega=7{,}29\cdot10^{-5}$ s$^{-1}$) $d\approx1{,}4$ cm. Układ związany z Ziemią jest więc tylko w przybliżeniu inercjalny; lepszym przybliżeniem jest układ związany ze Słońcem.
+
+\subsection{Praca i energia. Energia kinetyczna i potencjalna. Siły zachowawcze. Zasada zachowania energii mechanicznej.}
+\textbf{Praca} siły $\vec F$ na drodze $\Gamma$: $W=\int_\Gamma\vec F\cdot\dd\vec r$ (dla stałej siły i prostoliniowego ruchu $W=Fs\cos\alpha$). Jednostka: $1\,\mathrm{J}=1\,\mathrm{N\,m}$. Moc: $P=\dd W/\dd t=\vec F\cdot\vec v$.
+
+\textbf{Energia kinetyczna} $E_k=\tfrac12mv^2$. \emph{Twierdzenie o pracy i energii:} praca siły wypadkowej jest równa zmianie energii kinetycznej, $W=E_{k2}-E_{k1}$. Wynika to z $W=\int m\dot{\vec v}\cdot\vec v\,\dd t=\int\dd(\tfrac12mv^2)$.
+
+\textbf{Siły zachowawcze} to siły, których praca nie zależy od drogi, a tylko od położenia początkowego i końcowego. Równoważnie: $\oint\vec F\cdot\dd\vec r=0$ dla każdej drogi zamkniętej, $\nabla\times\vec F=0$ oraz istnienie energii potencjalnej,
+\[ \vec F=-\nabla E_p,\qquad W_{1\to2}=E_p(1)-E_p(2). \]
+Przykłady: grawitacja $E_p=mgh$ (przy powierzchni Ziemi) i $E_p=-GMm/r$; sprężyna $E_p=\tfrac12kx^2$; siła Coulomba. Siły niezachowawcze: tarcie, opór ośrodka (ich praca zależy od drogi i zmniejsza energię mechaniczną).
+
+\textbf{Zasada zachowania energii mechanicznej.} Gdy działają tylko siły zachowawcze,
+\[ E_k+E_p=\text{const}. \]
+W ogólności $\Delta(E_k+E_p)=W_{\text{niezach}}$; ubytek energii mechanicznej przechodzi w ciepło (zasada zachowania energii całkowitej).
+
+\textbf{Przykłady i zastosowania.} (i) Ciało spadające z wysokości $h$: $v=\sqrt{2gh}$. (ii) Ciało na sprężynie: $\tfrac12mv^2+\tfrac12kx^2=\tfrac12kA^2$. (iii) Analiza wykresu $E_p(x)$: punkty zwrotne spełniają $E=E_p(x)$, a położenia równowagi odpowiadają $\dd E_p/\dd x=0$; równowaga jest trwała dla minimum ($\dd^2E_p/\dd x^2>0$). (iv) Pętla w kolejce górskiej: warunek przejścia przez szczyt pętli o promieniu $r$ to $v_{\text{góra}}^2\ge gr$, czyli $v_{\text{dół}}\ge\sqrt{5gr}$.
+
+\textbf{Przykład.} Samochód o masie $m=1000$ kg jedzie z prędkością $v=20$ m/s i hamuje ze stałą siłą tarcia $T=\mu mg$ ($\mu=0{,}7$). Z twierdzenia o pracy i energii $\tfrac12mv^2=\mu mg\,s$, więc droga hamowania $s=\dfrac{v^2}{2\mu g}\approx29$ m; energia kinetyczna $2\cdot10^5$ J zamienia się w ciepło (siła tarcia jest niezachowawcza). Ponieważ $s\propto v^2$, podwojenie prędkości czterokrotnie wydłuża drogę hamowania. Moc silnika przy stałej prędkości $P=Fv$, np. 20 kW przy $F=1000$ N i $v=20$ m/s.
+
+\subsection{Dynamika bryły sztywnej. Zasada zachowania momentu pędu.}
+\textbf{Bryła sztywna} ma 6 stopni swobody (3 translacyjne i 3 rotacyjne). Ruch dzielimy na ruch środka masy ($M\ddot{\vec R}=\vec F_{zew}$) i obrót wokół środka masy.
+
+\textbf{Wielkości opisujące obrót.} Prędkość kątowa $\vec\omega$, przyspieszenie kątowe $\vec\alpha=\dot{\vec\omega}$, moment siły $\vec\tau=\vec r\times\vec F$, moment pędu punktu $\vec L=\vec r\times\vec p$. Moment bezwładności względem osi:
+\[ I=\sum_im_ir_i^2=\int r^2\,\dd m. \]
+\emph{Twierdzenie Steinera:} $I=I_{cm}+Md^2$. Przykłady (względem osi przez środek masy): obręcz $MR^2$, walec/tarcza $\tfrac12MR^2$, kula $\tfrac25MR^2$, pręt (oś prostopadła) $\tfrac1{12}ML^2$.
+
+\textbf{Równanie ruchu obrotowego:}
+\[ \frac{\dd\vec L}{\dd t}=\vec\tau_{zew},\qquad \text{dla osi stałej:}\ \ I\alpha=\tau,\ \ L=I\omega. \]
+Energia kinetyczna obrotu $E_k=\tfrac12I\omega^2$, praca momentu siły $W=\int\tau\,\dd\varphi$. Dla toczenia bez poślizgu ($v=\omega R$): $E_k=\tfrac12Mv^2+\tfrac12I_{cm}\omega^2$.
+
+\textbf{Zasada zachowania momentu pędu.} Jeśli $\vec\tau_{zew}=0$, to $\vec L=\text{const}$. Wynika z izotropii przestrzeni. Przykłady: piruet łyżwiarki ($I\omega=\text{const}$: zmniejszenie $I$ zwiększa $\omega$), II prawo Keplera (siła centralna), stabilność osi żyroskopu. Precesja żyroskopu w polu grawitacyjnym: $\Omega=\dfrac{mgr}{I\omega}$.
+
+\textbf{Przykład: równia pochyła.} Dla jednorodnego walca toczącego się bez poślizgu z równi o kącie $\alpha$:
+\[ a=\frac{g\sin\alpha}{1+I/(MR^2)}, \]
+czyli walec ($I=\tfrac12MR^2$) toczy się z $a=\tfrac23g\sin\alpha$, wolniej niż ślizgające się ciało; obręcz toczy się wolniej niż kula.
+
+\textbf{Przykład.} Łyżwiarka o momencie bezwładności $I_1=3\ \mathrm{kg\,m^2}$ obraca się z prędkością $\omega_1=2\ \mathrm{s^{-1}}$; po przyciągnięciu rąk $I_2=1\ \mathrm{kg\,m^2}$. Z zasady zachowania momentu pędu $I_1\omega_1=I_2\omega_2$, więc $\omega_2=6\ \mathrm{s^{-1}}$, a energia kinetyczna rośnie z $6$ J do $18$ J (trzykrotnie): różnicę wykonują mięśnie, ponieważ siły wewnętrzne wykonują pracę. Analogia z ruchem postępowym: $m\leftrightarrow I$, $v\leftrightarrow\omega$, $p\leftrightarrow L$, $F\leftrightarrow\tau$. Dla bryły o swobodnym obrocie (bąk) moment pędu pozostaje stały co do wartości i kierunku, a oś obrotu może precesować.
+
+\subsection{Oscylator harmoniczny i oscylator z tłumieniem oraz ich drgania niewymuszone. Drgania wymuszone i rezonans.}
+\textbf{Oscylator harmoniczny:} siła zwracająca $F=-kx$,
+\[ \ddot x+\omega_0^2x=0,\quad \omega_0=\sqrt{k/m},\quad x(t)=A\cos(\omega_0t+\varphi),\quad T=\frac{2\pi}{\omega_0}. \]
+Amplituda $A$ i faza $\varphi$ wynikają z warunków początkowych. Energia całkowita $E=\tfrac12kA^2=\text{const}$ (zamiana $E_k\leftrightarrow E_p$).
+
+\textbf{Oscylator tłumiony} (siła oporu $-b\dot x$): $\ddot x+2\beta\dot x+\omega_0^2x=0$, $\beta=b/2m$.
+\begin{itemize}
+\item $\beta<\omega_0$ (słabe tłumienie): $x=Ae^{-\beta t}\cos(\omega t+\varphi)$, $\omega=\sqrt{\omega_0^2-\beta^2}$; amplituda maleje wykładniczo. Dekrement logarytmiczny $\delta=\beta T$; dobroć $Q=\omega_0/(2\beta)$.
+\item $\beta=\omega_0$: tłumienie krytyczne (najszybszy powrót do równowagi bez oscylacji).
+\item $\beta>\omega_0$: ruch aperiodyczny (przetłumiony).
+\end{itemize}
+
+\textbf{Drgania wymuszone:} $\ddot x+2\beta\dot x+\omega_0^2x=\dfrac{F_0}{m}\cos\Omega t$. Po zaniku stanu przejściowego drgania ustalone mają częstość siły wymuszającej:
+\[ x=A(\Omega)\cos(\Omega t-\phi),\quad A(\Omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2+4\beta^2\Omega^2}},\quad \tan\phi=\frac{2\beta\Omega}{\omega_0^2-\Omega^2}. \]
+
+\textbf{Rezonans.} Amplituda ma maksimum dla $\Omega_r=\sqrt{\omega_0^2-2\beta^2}$ (istnieje, gdy $\beta<\omega_0/\sqrt2$), przy słabym tłumieniu $\Omega_r\approx\omega_0$, a $A_{max}=\dfrac{F_0}{2m\beta\sqrt{\omega_0^2-\beta^2}}$. Moc pobierana ze źródła jest największa dokładnie dla $\Omega=\omega_0$; szerokość krzywej rezonansowej $\approx2\beta=\omega_0/Q$. Faza przesunięcia przechodzi od $0$ (poniżej) przez $\pi/2$ (rezonans) do $\pi$ (powyżej). Przykłady: huśtawka, zawalenie mostu w Tacoma, rezonans magnetyczny, obwód RLC.
+
+\textbf{Przykład liczbowy.} Masa $m=0{,}1$ kg na sprężynie o $k=40$ N/m ma $\omega_0=\sqrt{k/m}=20\ \mathrm{s^{-1}}$ i okres $T=0{,}31$ s. Przy oporze $b=0{,}2$ kg/s: $\beta=b/2m=1\ \mathrm{s^{-1}}$, amplituda maleje $e$-krotnie po czasie $1/\beta=1$ s, a dobroć $Q=\omega_0/2\beta=10$ (po $Q/\pi\approx3$ okresach energia spada $e$-krotnie). W rezonansie przy słabym tłumieniu amplituda jest $\approx Q$ razy większa od statycznego wychylenia $F_0/k$; stąd niszczące skutki rezonansu dla słabo tłumionych konstrukcji. Szerokość połówkowa krzywej rezonansu $\Delta\Omega\approx2\beta$.
+
+\subsection{Grawitacja: prawo grawitacji Newtona, prawa Keplera, grawitacyjna energia potencjalna.}
+\textbf{Prawo powszechnego ciążenia:} siła przyciągania dwóch mas punktowych
+\[ F=G\frac{m_1m_2}{r^2},\qquad G=6{,}674\cdot10^{-11}\,\mathrm{N\,m^2\,kg^{-2}}. \]
+Natężenie pola grawitacyjnego $\vec g=-\dfrac{GM}{r^2}\hat r$; na powierzchni Ziemi $g=GM_Z/R_Z^2\approx9{,}81\,\mathrm{m/s^2}$, a na wysokości $h$: $g(h)=g_0\big(R/(R+h)\big)^2$. Jednorodna sfera przyciąga jak masa punktowa w jej środku (twierdzenie Newtona).
+
+\textbf{Energia potencjalna i potencjał:} $E_p=-\dfrac{GMm}{r}$ (zero w nieskończoności), $\phi=-GM/r$. Prędkość kołowa (I kosmiczna) z $mv^2/r=GMm/r^2$: $v_1=\sqrt{GM/R}\approx7{,}9\,\mathrm{km/s}$; prędkość ucieczki (II kosmiczna) z $\tfrac12mv^2-GMm/R=0$: $v_2=\sqrt{2GM/R}=\sqrt2v_1\approx11{,}2\,\mathrm{km/s}$. Energia całkowita na orbicie kołowej $E=-\dfrac{GMm}{2r}$, na eliptycznej $E=-\dfrac{GMm}{2a}$ ($a$ -- półoś wielka).
+
+\textbf{Prawa Keplera.}
+\begin{enumerate}
+\item Planety poruszają się po elipsach, w jednym z ognisk której znajduje się Słońce.
+\item Promień wodzący planety w równych czasach zakreśla równe pola: $\dfrac{\dd A}{\dd t}=\dfrac{L}{2m}=\text{const}$ (zachowanie momentu pędu w polu centralnym).
+\item Kwadrat okresu obiegu jest proporcjonalny do sześcianu półosi wielkiej:
+\[ \frac{T^2}{a^3}=\frac{4\pi^2}{GM_\odot}. \]
+\end{enumerate}
+Dla orbity kołowej III prawo wynika z $G Mm/r^2=m(2\pi/T)^2r$. Zastosowania: masa Słońca i planet z orbit księżyców, orbita geostacjonarna ($T=24$ h, $r\approx42\,164$ km). Newton wykazał, że siła $\propto r^{-2}$ prowadzi do orbit będących przekrojami stożkowymi.
+
+\textbf{Przykłady.} Masa Ziemi z przyspieszenia ziemskiego: $M=gR^2/G\approx5{,}97\cdot10^{24}$ kg. Orbita geostacjonarna wynika z III prawa Keplera, $r^3=GMT^2/4\pi^2$, $T=86164$ s: $r\approx4{,}22\cdot10^{7}$ m, czyli wysokość $\approx35\,800$ km nad powierzchnią. Prędkość orbitalna Ziemi wokół Słońca $v=\sqrt{GM_\odot/r}\approx29{,}8$ km/s. Energia ucieczki z powierzchni Ziemi na jednostkę masy $\approx62$ MJ/kg. Przybliżenie $E_p=mgh$ jest linearyzacją $-GMm/r$ dla $h\ll R$: $-\frac{GMm}{R+h}\approx-\frac{GMm}{R}+mgh$.
+
+\subsection{Statyka i dynamika płynów: prawo Pascala, prawo Archimedesa, równanie ciągłości strugi, równanie Bernoulliego.}
+\textbf{Statyka płynów.} Ciśnienie $p=F_\perp/S$ (jednostka $1\,\mathrm{Pa}=1\,\mathrm{N/m^2}$). W cieczy o gęstości $\rho$ w polu grawitacyjnym ciśnienie hydrostatyczne rośnie z głębokością: $p=p_0+\rho gh$.
+\begin{itemize}
+\item \emph{Prawo Pascala:} ciśnienie wywierane z zewnątrz na płyn zamknięty rozchodzi się we wszystkich kierunkach jednakowo. Zastosowanie: prasa hydrauliczna, $F_2/F_1=S_2/S_1$.
+\item \emph{Prawo Archimedesa:} na ciało zanurzone w płynie działa siła wyporu równa ciężarowi wypartego płynu, $F_w=\rho_{pł}gV_{zan}$, skierowana do góry. Ciało pływa, gdy $\rho_c<\rho_{pł}$ (zanurza się tak, by $\rho_cV=\rho_{pł}V_{zan}$).
+\end{itemize}
+
+\textbf{Dynamika płynu doskonałego} (nieściśliwego, bez lepkości) w ruchu ustalonym.
+\emph{Równanie ciągłości strugi} (zachowanie masy): $\rho S v=\text{const}$, a dla płynu nieściśliwego
+\[ S_1v_1=S_2v_2. \]
+\emph{Równanie Bernoulliego} (zachowanie energii wzdłuż linii prądu):
+\[ p+\tfrac12\rho v^2+\rho gh=\text{const}. \]
+Wynika z twierdzenia o pracy i energii zastosowanego do elementu płynu: praca sił ciśnienia $(p_1-p_2)\Delta V$ jest równa zmianie energii kinetycznej i potencjalnej.
+
+\textbf{Zastosowania.} Wypływ z otworu w zbiorniku na głębokości $h$ (wzór Torricellego): $v=\sqrt{2gh}$. Rurka Venturiego (pomiar prędkości przepływu z różnicy ciśnień $\Delta p=\tfrac12\rho(v_2^2-v_1^2)$), rurka Pitota, siła nośna skrzydła (nad skrzydłem prędkość większa, ciśnienie mniejsze), rozpylacz. W płynach rzeczywistych występuje lepkość: siła Stokesa $F=6\pi\eta rv$, wzór Poiseuille'a $Q=\pi r^4\Delta p/(8\eta L)$, a charakter przepływu opisuje liczba Reynoldsa $\mathrm{Re}=\rho vd/\eta$ (przepływ laminarny dla małych, turbulentny dla dużych $\mathrm{Re}$).
+
+\textbf{Przykłady liczbowe.} Wypływ ze zbiornika przez otwór 5 m poniżej poziomu cieczy: $v=\sqrt{2gh}\approx9{,}9$ m/s. Prasa hydrauliczna o stosunku powierzchni tłoków $S_2/S_1=100$ daje wzmocnienie siły stukrotne, ale droga tłoka większego jest 100 razy mniejsza (zachowanie pracy). Lód ($917\ \mathrm{kg/m^3}$) pływa w wodzie zanurzony w $91{,}7\%$ objętości (wyporność równoważy ciężar). Rurka Venturiego: gdy przekrój zmniejsza się dwukrotnie, prędkość rośnie dwukrotnie, a ciśnienie spada o $\Delta p=\tfrac32\rho v_1^2$. Równanie Bernoulliego nie obowiązuje dla płynów lepkich i turbulentnych.
+
+\subsection{Transformacje Galileusza. Transformacja Lorentza. Relatywistyczne transformacje długości, prędkości i czasu. Relatywistyczny pęd, relatywistyczny wzór na energię kinetyczną.}
+\textbf{Transformacja Galileusza} (układ $S'$ porusza się z prędkością $V$ wzdłuż osi $x$): $x'=x-Vt$, $y'=y$, $z'=z$, $t'=t$, a prędkości dodają się wektorowo, $u'=u-V$. Zachowuje postać równań mechaniki Newtona, ale nie równań Maxwella; doświadczenie Michelsona--Morleya nie wykryło „eteru''.
+
+\textbf{Postulaty Einsteina (1905):} (1) prawa fizyki mają tę samą postać we wszystkich układach inercjalnych; (2) prędkość światła w próżni $c$ jest taka sama we wszystkich układach inercjalnych.
+
+\textbf{Transformacja Lorentza:}
+\[ x'=\gamma(x-Vt),\quad t'=\gamma\Big(t-\frac{Vx}{c^2}\Big),\quad y'=y,\ z'=z,\qquad \gamma=\frac1{\sqrt{1-V^2/c^2}}. \]
+Dla $V\ll c$ przechodzi w transformację Galileusza. Zachowany jest interwał $s^2=c^2t^2-x^2-y^2-z^2$.
+
+\textbf{Konsekwencje kinematyczne.}
+\begin{itemize}
+\item \emph{Dylatacja czasu:} czas własny $\Delta\tau$ (między zdarzeniami w tym samym miejscu) $\Rightarrow$ $\Delta t=\gamma\Delta\tau$ (mezony $\mu$ dolatują do Ziemi).
+\item \emph{Skrócenie długości:} $L=L_0/\gamma$ w kierunku ruchu.
+\item \emph{Względność jednoczesności:} zdarzenia jednoczesne w $S$ i rozdzielone w $x$ nie są jednoczesne w $S'$.
+\item \emph{Dodawanie prędkości:} $u'=\dfrac{u-V}{1-uV/c^2}$; żadna prędkość nie przekroczy $c$.
+\end{itemize}
+
+\textbf{Dynamika relatywistyczna.} Pęd $\vec p=\gamma m\vec v$, energia całkowita $E=\gamma mc^2$, energia spoczynkowa $E_0=mc^2$, związek
+\[ E^2=p^2c^2+m^2c^4,\qquad E_k=(\gamma-1)mc^2\approx\tfrac12mv^2\ \ (v\ll c). \]
+Dla fotonu ($m=0$) $E=pc$. Energia kinetyczna dąży do nieskończoności przy $v\to c$, więc cząstki o masie nie osiągną prędkości światła. Przykład: ekwiwalencja masy i energii w rozpadach jądrowych i anihilacji.
+
+\subsection{Gaz doskonały, jego przemiany i równanie stanu.}
+\textbf{Model gazu doskonałego:} cząsteczki punktowe, brak oddziaływań poza sprężystymi zderzeniami, ruch chaotyczny. Dobrze opisuje gazy rzeczywiste przy małych gęstościach i dużych temperaturach.
+
+\textbf{Równanie stanu (Clapeyrona):}
+\[ pV=nRT=NkT,\qquad R=8{,}314\,\mathrm{J/(mol\,K)},\quad k=R/N_A. \]
+Z teorii kinetycznej: $p=\tfrac13nm\langle v^2\rangle$ i średnia energia translacyjna cząsteczki $\tfrac32kT$, więc $v_{kw}=\sqrt{3kT/m}$.
+
+\textbf{Przemiany} (dla stałej liczby moli):
+\begin{itemize}
+\item \emph{izotermiczna} ($T=$const): $pV=$const (Boyle'a--Mariotte'a), $W=nRT\ln\dfrac{V_2}{V_1}$, $\Delta U=0$, $Q=W$;
+\item \emph{izobaryczna} ($p=$const): $V/T=$const (Gay-Lussaca), $W=p\Delta V$, $Q=nC_p\Delta T$;
+\item \emph{izochoryczna} ($V=$const): $p/T=$const (Charles'a), $W=0$, $Q=nC_V\Delta T$;
+\item \emph{adiabatyczna} ($Q=0$): $pV^\kappa=$const, $TV^{\kappa-1}=$const, $\kappa=C_p/C_V$, $W=\dfrac{p_1V_1-p_2V_2}{\kappa-1}$.
+\end{itemize}
+Związek Mayera: $C_p-C_V=R$. Na wykresie $p(V)$ adiabata jest bardziej stroma niż izoterma.
+
+\textbf{Gaz rzeczywisty.} Poprawki van der Waalsa uwzględniają objętość własną cząsteczek ($b$) i przyciąganie ($a$): $\big(p+a\,n^2/V^2\big)(V-nb)=nRT$. Równanie opisuje skraplanie i punkt krytyczny.
+
+\textbf{Przykład.} Sprężanie powietrza ($\kappa=1{,}4$) adiabatycznie od $V_1$ do $V_1/10$: $T_2=T_1\,10^{0{,}4}\approx2{,}5\,T_1$ -- nagrzewanie wykorzystuje silnik Diesla.
+
+\textbf{Przykład.} Butla o objętości $10$ dm$^3$ zawiera tlen pod ciśnieniem $150$ atm ($1{,}52\cdot10^7$ Pa) w $300$ K; liczba moli $n=pV/RT\approx61$ mol, czyli ok. 1,95 kg. Jeden mol gazu doskonałego w warunkach normalnych ($273{,}15$ K, $1013$ hPa) zajmuje $22{,}4$ dm$^3$ i zawiera $N_A=6{,}022\cdot10^{23}$ cząsteczek. Izotermiczne sprężenie $10$-krotne wymaga pracy $nRT\ln10\approx2{,}3\,nRT$, odprowadzonej jako ciepło; sprężenie adiabatyczne daje tę samą zmianę objętości przy większym wzroście ciśnienia, bo temperatura rośnie. Odchylenia od modelu gazu doskonałego opisuje współczynnik ściśliwości $Z=pV/nRT$.
+

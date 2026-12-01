@@ -1,0 +1,149 @@
+\subsection{Drgania własne i wymuszone w obwodach LC i RLC. Rezonans obwodu.}
+\textbf{Obwód LC.} Naładowany kondensator rozładowuje się przez cewkę. Z II reguły Kirchhoffa $L\dot I+q/C=0$, $I=\dot q$:
+\[ \ddot q+\omega_0^2q=0,\qquad \omega_0=\frac1{\sqrt{LC}},\qquad q=q_0\cos(\omega_0t+\varphi). \]
+Energia przepływa między polem elektrycznym kondensatora $\tfrac{q^2}{2C}$ a polem magnetycznym cewki $\tfrac12LI^2$, a suma jest stała. Analogia do oscylatora mechanicznego: $q\leftrightarrow x$, $L\leftrightarrow m$, $1/C\leftrightarrow k$, $R\leftrightarrow b$.
+
+\textbf{Obwód RLC, drgania swobodne.} Opór wprowadza tłumienie: $L\ddot q+R\dot q+q/C=0$, czyli $\ddot q+2\beta\dot q+\omega_0^2q=0$ z $\beta=R/2L$.
+\begin{itemize}
+\item $\beta<\omega_0$: $q=q_0e^{-\beta t}\cos(\omega t+\varphi)$, $\omega=\sqrt{\omega_0^2-\beta^2}$ (drgania gasnące; dobroć $Q=\omega_0L/R$);
+\item $R=R_{kr}=2\sqrt{L/C}$: tłumienie krytyczne; $R>R_{kr}$: rozładowanie aperiodyczne.
+\end{itemize}
+
+\textbf{Drgania wymuszone.} Dla źródła $\varepsilon=\varepsilon_0\cos\Omega t$ w obwodzie szeregowym RLC ustala się prąd o częstości $\Omega$,
+\[ I=I_0\cos(\Omega t-\phi),\quad I_0=\frac{\varepsilon_0}{Z},\quad Z=\sqrt{R^2+\Big(\Omega L-\frac1{\Omega C}\Big)^2},\quad \tan\phi=\frac{\Omega L-1/\Omega C}{R}. \]
+$Z$ to impedancja; reaktancje: indukcyjna $X_L=\Omega L$ i pojemnościowa $X_C=1/\Omega C$.
+
+\textbf{Rezonans obwodu.} Dla $\Omega=\omega_0=1/\sqrt{LC}$ reaktancje się znoszą ($X_L=X_C$), impedancja jest minimalna $Z=R$, prąd maksymalny $I_0=\varepsilon_0/R$ i w fazie z napięciem ($\phi=0$). Napięcia na $L$ i $C$ osiągają wartość $Q\varepsilon_0$ i mogą wielokrotnie przewyższać napięcie źródła, ($Q=\omega_0L/R$). Szerokość krzywej rezonansowej $\Delta\omega\approx R/L$, więc dobroć określa selektywność. Moc średnia $\langle P\rangle=\tfrac12I_0^2R$ jest największa w rezonansie. Rezonans równoległy ma prąd minimalny z źródła i impedancję maksymalną. Zastosowania: strojenie odbiorników radiowych, filtry, generatory.
+
+\textbf{Przykład liczbowy.} Obwód z $L=10$ mH, $C=100$ nF i $R=10\ \Omega$: częstość rezonansowa $\omega_0=1/\sqrt{LC}=3{,}16\cdot10^4\ \mathrm{s^{-1}}$ ($f_0\approx5{,}03$ kHz), dobroć $Q=\omega_0L/R\approx31{,}6$, szerokość pasma $\Delta f=f_0/Q\approx159$ Hz; przy napięciu źródła $1$ V napięcie na kondensatorze w rezonansie wynosi $\approx31{,}6$ V. Krytyczny opór $R_{kr}=2\sqrt{L/C}=632\ \Omega$. Wartości skuteczne: $I_{sk}=I_0/\sqrt2$, a moc czynna $P=U_{sk}I_{sk}\cos\phi$ ($\cos\phi=R/Z$). Odbiornik radiowy stroi się przez zmianę $C$ tak, by $\omega_0$ równało się częstości stacji.
+
+\subsection{Zasada superpozycji fal; fale stojące, dudnienia.}
+\textbf{Fala} to rozchodzące się zaburzenie; harmoniczna fala biegnąca $y(x,t)=A\sin(kx-\omega t)$, $k=2\pi/\lambda$, $\omega=2\pi f$, prędkość fazowa $v=\lambda f=\omega/k$. Fala spełnia liniowe równanie falowe $\partial_t^2y=v^2\partial_x^2y$.
+
+\textbf{Zasada superpozycji:} ponieważ równanie falowe jest liniowe, wychylenie wypadkowe w ośrodku jest sumą wychyleń pochodzących od poszczególnych fal, $y=\sum y_i$; fale przenikają się bez wzajemnego zaburzania. Prowadzi to do interferencji (wzmocnienie dla zgodnych faz, osłabienie dla przeciwnych) i pozwala rozkładać dowolną falę na składowe harmoniczne (analiza Fouriera).
+
+\textbf{Fale stojące} powstają przy nałożeniu dwóch fal o tej samej częstości biegnących w przeciwnych kierunkach (np. fala padająca i odbita):
+\[ y=A\sin(kx-\omega t)+A\sin(kx+\omega t)=2A\sin kx\cos\omega t. \]
+Wszystkie punkty drgają w fazie z amplitudą $2A|\sin kx|$; \emph{węzły} dla $x=n\lambda/2$ (brak ruchu), \emph{strzałki} dla $x=(n+\tfrac12)\lambda/2$, brak przenoszenia energii. Warunki brzegowe wybierają dozwolone częstości: struna zamocowana na obu końcach $L=n\lambda/2$, $f_n=nv/2L$ (podstawowa $n=1$ i alikwoty); słup powietrza w rurze zamkniętej z jednej strony $f_n=(2n-1)v/4L$. Przykłady: instrumenty muzyczne, rezonator Fabry'ego--Perota, orbitale elektronów jako fale stojące.
+
+\textbf{Dudnienia.} Nałożenie fal o niewiele różniących się częstościach $f_1\approx f_2$ w jednym punkcie:
+\[ y=A\sin2\pi f_1t+A\sin2\pi f_2t=2A\cos\big(\pi(f_1-f_2)t\big)\sin\big(\pi(f_1+f_2)t\big). \]
+Drganie o częstości średniej ma amplitudę modulowaną wolno; częstość dudnień (zmian natężenia) $f_{d}=|f_1-f_2|$. Zjawisko służy do strojenia instrumentów i precyzyjnych pomiarów częstości. Dla grupy fal ważna jest prędkość grupowa $v_g=\dd\omega/\dd k$.
+
+\textbf{Przykłady.} Struna o długości $0{,}65$ m, w której fala biegnie z prędkością $v=\sqrt{T/\mu}=325$ m/s, ma częstość podstawową $f_1=v/2L=250$ Hz oraz alikwoty $500,750,\dots$ Hz; skrócenie struny palcem podnosi ton. Stroiki $440$ Hz i $443$ Hz dają $3$ dudnienia na sekundę. Fala stojąca w rurze zamkniętej z jednego końca ($L=0{,}5$ m, $v=340$ m/s): $f_1=v/4L=170$ Hz (tylko nieparzyste harmoniczne). Dla fal dyspergujących prędkość grupowa $v_g=v_f-\lambda\,\dd v_f/\dd\lambda$ różni się od fazowej i to ona opisuje przenoszenie energii przez pakiet. Fale stojące istnieją także w rezonatorach optycznych (laser), a ich analogiem w mechanice kwantowej są stany związane.
+
+\subsection{Interferencja fal z dwóch identycznych źródeł punktowych; warunki wzmocnienia i wygaszenia fal, warunki interferencji w punkcie bardzo odległym od źródeł. Doświadczenie Younga -- rozkład natężeń fali w prążkach interferencyjnych. Interferometr Michelsona.}
+\textbf{Interferencja dwóch źródeł.} Dwa spójne źródła punktowe $S_1,S_2$ o jednakowej częstości i fazie. W punkcie $P$ fale mają różnicę faz $\delta=\dfrac{2\pi}{\lambda}\Delta$, gdzie $\Delta=r_2-r_1$ -- różnica dróg. Natężenie $I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta$.
+\begin{itemize}
+\item \emph{wzmocnienie} (maksimum): $\Delta=m\lambda$, $m=0,\pm1,\pm2,\dots$;
+\item \emph{wygaszenie} (minimum): $\Delta=(m+\tfrac12)\lambda$.
+\end{itemize}
+Miejsca geometryczne tych punktów to hiperbole (w przestrzeni -- hiperboloidy obrotowe) z ogniskami w źródłach. \emph{Punkt bardzo odległy} ($r\gg d$, odległość źródeł $d$): drogi są prawie równoległe, $\Delta\approx d\sin\theta$, więc maksima występują dla
+\[ d\sin\theta=m\lambda. \]
+
+\textbf{Doświadczenie Younga.} Światło monochromatyczne pada na dwie wąskie szczeliny odległe o $d$; na ekranie w odległości $L\gg d$ powstają prążki. Dla każdej fali o amplitudzie $E_0$ pole wypadkowe i natężenie:
+\[ I(\theta)=4I_0\cos^2\!\Big(\frac{\pi d\sin\theta}{\lambda}\Big)\approx4I_0\cos^2\!\Big(\frac{\pi d\,y}{\lambda L}\Big). \]
+Położenia jasnych prążków $y_m=m\lambda L/d$, odstęp między prążkami $\Delta y=\lambda L/d$; maksima mają natężenie $4I_0$ (czterokrotnie większe niż od jednej szczeliny), a minima zerowe. Doświadczenie potwierdza falową naturę światła (a dla pojedynczych fotonów i elektronów -- dualizm korpuskularno-falowy). Warunek spójności: stała różnica faz źródeł.
+
+\textbf{Interferometr Michelsona.} Wiązka jest dzielona płytką półprzepuszczalną na dwie, które odbijają się od zwierciadeł w ramionach o długościach $d_1,d_2$ i interferują po połączeniu. Różnica dróg $\Delta=2(d_1-d_2)$; przesunięcie jednego zwierciadła o $\lambda/2$ przesuwa układ prążków o jeden. Zastosowania: pomiar długości fali i bardzo małych przemieszczeń, pomiar długości spójności światła, spektroskopia Fouriera, doświadczenie Michelsona--Morleya (brak „wiatru eteru”) oraz detektory fal grawitacyjnych (LIGO).
+
+\subsection{Zjawisko Dopplera dla fal mechanicznych i elektromagnetycznych; fala uderzeniowa.}
+\textbf{Efekt Dopplera:} zmiana częstości odbieranej fali z powodu ruchu względnego źródła i obserwatora. Dla fal \emph{mechanicznych} (dźwięk, prędkość $v$ w ośrodku, źródło o częstości $f$):
+\[ f'=f\,\frac{v+v_o}{v-v_z}, \]
+gdzie $v_o$ to prędkość obserwatora w stronę źródła, a $v_z$ -- prędkość źródła w stronę obserwatora (przy oddalaniu zmieniamy znaki). Zbliżanie podnosi, a oddalanie obniża częstość (znany sygnał karetki). Wzór jest niesymetryczny względem ruchu źródła i obserwatora, bo istnieje wyróżniony układ związany z ośrodkiem.
+
+\textbf{Fale elektromagnetyczne} nie wymagają ośrodka, więc liczy się tylko prędkość względna $\vec V$; relatywistycznie dla ruchu wzdłuż linii łączącej
+\[ f'=f\sqrt{\frac{1\pm\beta}{1\mp\beta}},\quad \beta=\frac Vc\quad(\text{górne znaki -- zbliżanie}), \]
+a dla ruchu poprzecznego występuje \emph{poprzeczny efekt Dopplera} $f'=f/\gamma$ (skutek dylatacji czasu). Dla $V\ll c$ w obu przypadkach $\Delta f/f\approx\pm V/c$. Zastosowania: przesunięcie linii widmowych ku czerwieni (ekspansja Wszechświata, prawo Hubble'a), radar policyjny, anemometry laserowe, USG dopplerowskie, poszerzenie dopplerowskie linii widmowych.
+
+\textbf{Fala uderzeniowa.} Gdy źródło porusza się szybciej niż fala w ośrodku, $v_z>v$, fronty fal kulistych nakładają się na powierzchni stożka (stożek Macha) o kącie połówkowym
+\[ \sin\theta=\frac{v}{v_z}=\frac1M,\qquad M=\frac{v_z}{v}\ (\text{liczba Macha}). \]
+Na stożku powstaje skokowy wzrost ciśnienia (fala uderzeniowa, grzmot dźwiękowy samolotu). Elektromagnetyczny odpowiednik to promieniowanie Czerenkowa: cząstka naładowana poruszająca się w ośrodku szybciej niż światło w nim ($v>c/n$) emituje światło pod kątem $\cos\theta=c/(nv)$ (detektory neutrin, liczniki Czerenkowa).
+
+\subsection{Przegląd widma fal elektromagnetycznych; najważniejsze cechy poszczególnych rodzajów promieniowania.}
+Fale elektromagnetyczne to poprzeczne drgania pola $\vec E$ i $\vec B$ rozchodzące się w próżni z prędkością $c=\lambda f$. Foton ma energię $E=hf=hc/\lambda$. Podział na zakresy wynika ze sposobu wytwarzania i oddziaływania z materią:
+\begin{center}
+\begin{tabular}{@{}p{3.1cm}p{3.3cm}p{8.6cm}@{}}\toprule
+rodzaj & długość fali & źródło / zastosowanie\\\midrule
+radiowe & $>10$ cm (do km) & obwody drgające, anteny; radio, TV, radar\\
+mikrofale & 1 mm -- 10 cm & klistrony, magnetrony; kuchenki, telefonia, promieniowanie tła\\
+podczerwień (IR) & 780 nm -- 1 mm & drgania cząsteczek, ciała nagrzane; termowizja, ogrzewanie\\
+światło widzialne & 380--780 nm & przejścia elektronowe, Słońce; widzenie, fotosynteza\\
+nadfiolet (UV) & 10--380 nm & wzbudzone atomy, Słońce; synteza witaminy D, sterylizacja\\
+rentgenowskie (X) & 0,01--10 nm & hamowanie elektronów, przejścia powłok wewnętrznych; diagnostyka\\
+gamma ($\gamma$) & $<0{,}01$ nm & przemiany jądrowe, anihilacja; radioterapia, sterylizacja\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Najważniejsze cechy.} Ze wzrostem częstotliwości rośnie energia fotonu (przykłady: światło zielone $\approx2{,}3$ eV, promieniowanie rentgenowskie $\sim10$ keV, gamma od 100 keV do MeV), maleje zdolność uginania się (dyfrakcji) i rośnie zdolność jonizacji. Fale radiowe i mikrofale łatwo się uginają i odbijają od jonosfery; w atmosferze występują „okna przezroczystości'' (radiowe, optyczne); UV, X i $\gamma$ są silnie pochłaniane i jonizują (szkodliwe dla organizmów). Podczerwień jest odpowiedzialna za efekt cieplny i efekt cieplarniany. Wszystkie rodzaje spełniają te same równania Maxwella i różnią się wyłącznie częstotliwością, a ciało doskonale czarne emituje widmo ciągłe o maksimum $\lambda_{max}T=2{,}9\cdot10^{-3}\,\mathrm{m\,K}$ (prawo Wiena).
+
+\textbf{Wartości.} Energia fotonu w elektronowoltach: $E[\mathrm{eV}]=1239{,}8/\lambda[\mathrm{nm}]$. Laser He--Ne ($633$ nm): $1{,}96$ eV; fale radiowe $100$ MHz: $4\cdot10^{-7}$ eV; promieniowanie rentgenowskie o $\lambda=0{,}1$ nm: $12{,}4$ keV; kuchenka mikrofalowa $2{,}45$ GHz ma $\lambda=12{,}2$ cm i wzbudza obrót cząsteczek wody. Prawo Wiena: Słońce ($T\approx5800$ K) ma maksimum emisji przy $\lambda_{max}=2{,}9\cdot10^{-3}/5800\approx500$ nm (zielony), człowiek ($310$ K) przy $\approx9{,}4\ \mu$m (podczerwień, termowizja). Atmosfera jest przezroczysta dla zakresu widzialnego i radiowego, a pochłania większość UV (ozon), X i $\gamma$.
+
+\subsection{Dyfrakcja wiązki świetlnej; zasada Huygensa--Fresnela, dyfrakcja Fraunhofera na szczelinie, siatka dyfrakcyjna.}
+\textbf{Dyfrakcja} to uginanie się fal na przeszkodach i otworach o rozmiarach porównywalnych z $\lambda$. \textbf{Zasada Huygensa--Fresnela:} każdy punkt czoła fali jest źródłem wtórnych fal kulistych, a pole w dowolnym punkcie jest wynikiem \emph{interferencji} tych fal wtórnych (z uwzględnieniem amplitud i faz). \emph{Dyfrakcja Fraunhofera} dotyczy przypadku odległego źródła i ekranu (fale płaskie), \emph{Fresnela} -- bliskiego.
+
+\textbf{Szczelina o szerokości $a$.} Sumując fale wtórne z różnych punktów szczeliny otrzymujemy
+\[ I(\theta)=I_0\left(\frac{\sin\beta}{\beta}\right)^2,\qquad \beta=\frac{\pi a\sin\theta}{\lambda}. \]
+Minima (ciemne prążki) dla $a\sin\theta=m\lambda$, $m=\pm1,\pm2,\dots$; maksimum centralne jest dwa razy szersze od pozostałych (szerokość kątowa $\approx2\lambda/a$), a maksima boczne są słabe ($\approx4{,}5\%$, $1{,}6\%$, \dots). Im węższa szczelina, tym szerszy obraz dyfrakcyjny. Dla otworu kołowego o średnicy $D$ pierwsze minimum $\sin\theta=1{,}22\,\lambda/D$ (kryterium Rayleigha granicy rozdzielczości przyrządów optycznych).
+
+\textbf{Siatka dyfrakcyjna} -- wiele równoległych szczelin w odstępie $d$ (stała siatki). Maksima główne wynikają z interferencji wiązek ze wszystkich szczelin:
+\[ d\sin\theta_m=m\lambda,\qquad m=0,\pm1,\pm2,\dots \]
+Rozkład natężeń to iloczyn czynnika interferencyjnego $N$ szczelin (ostre maksima, szerokość $\sim\lambda/Nd$) i czynnika dyfrakcyjnego pojedynczej szczeliny (obwiednia). Zdolność rozdzielcza siatki $R=\lambda/\Delta\lambda=mN$. Dla światła białego powstają widma kolejnych rzędów (siatka rozszczepia światło), zastosowanie w spektrometrach; podobnie działa dyfrakcja rentgenowska na kryształach (warunek Bragga $2d\sin\theta=n\lambda$).
+
+\textbf{Przykłady liczbowe.} Szczelina $a=0{,}1$ mm oświetlona światłem $\lambda=600$ nm; ekran w odległości $L=2$ m: pierwsze minimum w $y=\lambda L/a=12$ mm, szerokość maksimum centralnego $24$ mm. Siatka $600$ linii/mm ($d=1{,}67\ \mu$m): dla $m=1$ $\sin\theta=\lambda/d=0{,}36$, $\theta\approx21^\circ$; najwyższy rząd $m<d/\lambda\approx2{,}8$, czyli $m=2$. Zdolność rozdzielcza siatki o $N=10^4$ szczelinach w pierwszym rzędzie $R=10^4$, więc rozróżnia dublet sodowy ($589{,}0$ i $589{,}6$ nm, $R_{min}\approx1000$). Dyfrakcja ogranicza także rozdzielczość oka i teleskopów: $\theta_{min}=1{,}22\lambda/D$.
+
+\subsection{Optyka geometryczna jako graniczny przypadek optyki falowej. Podstawowe przyrządy optyczne: lupa, luneta, mikroskop.}
+\textbf{Optyka geometryczna} jako przybliżenie optyki falowej dla $\lambda\to0$ (rozmiary elementów optycznych $\gg\lambda$): zaniedbujemy dyfrakcję i interferencję, a światło opisujemy \emph{promieniami} -- krzywymi prostopadłymi do czoła fali. Z równań Maxwella wynika równanie eikonału, a z niego \emph{zasada Fermata} (światło wybiera drogę o ekstremalnym czasie przebiegu), z której wynikają prawa odbicia i załamania $n_1\sin\alpha=n_2\sin\beta$. Granicę stosowalności wyznacza dyfrakcja, np. $\theta\sim\lambda/D$.
+
+\textbf{Soczewka cienka:} równanie
+\[ \frac1f=\frac1x+\frac1y=(n-1)\Big(\frac1{R_1}-\frac1{R_2}\Big),\qquad p=-\frac yx\ (\text{powiększenie}), \]
+zdolność skupiająca $Z=1/f$ w dioptriach.
+
+\textbf{Lupa} (soczewka skupiająca o małej $f$, przedmiot w ognisku): powiększenie kątowe w stosunku do obserwacji z odległości dobrego widzenia $d_0=25$ cm: $M=\dfrac{d_0}{f}$ (obraz w nieskończoności) lub $1+d_0/f$ (obraz w $d_0$).
+
+\textbf{Luneta (Keplera)} -- dwie soczewki skupiające: obiektyw ($f_{ob}$) tworzy obraz w ognisku, który obserwuje się okularem ($f_{ok}$); powiększenie kątowe $M=-\dfrac{f_{ob}}{f_{ok}}$, dla układu afokalnego długość $f_{ob}+f_{ok}$ (obraz odwrócony; luneta Galileusza z okularem rozpraszającym daje obraz prosty).
+
+\textbf{Mikroskop} -- obiektyw o krótkiej $f_{ob}$ tworzy rzeczywisty powiększony obraz pośredni, oglądany przez okular jak przez lupę; powiększenie
+\[ M=-\frac{l\,d_0}{f_{ob}f_{ok}}, \]
+$l$ -- długość optyczna tubusa. Zdolność rozdzielcza jest ograniczona dyfrakcją: najmniejszy rozróżnialny odstęp $d_{min}=0{,}61\lambda/NA$ ($NA=n\sin u$ -- apertura numeryczna), co uzasadnia użycie immersji i krótkich fal (UV, elektrony).
+
+\textbf{Przykłady liczbowe.} Lupa $f=5$ cm: $M=d_0/f=25/5=5$. Luneta $f_{ob}=100$ cm, $f_{ok}=2{,}5$ cm: $M=40$, długość lunety $102{,}5$ cm. Mikroskop z $f_{ob}=4$ mm, $f_{ok}=25$ mm, długością optyczną tubusa $l=160$ mm: $M=-\dfrac{160\cdot250}{4\cdot25}=-400$ (obraz odwrócony). Rozdzielczość dyfrakcyjna przy $\lambda=550$ nm i $NA=1{,}4$: $d_{min}=0{,}61\lambda/NA\approx0{,}24\ \mu$m, więc dalsze powiększanie ponad $\sim1000\,NA$ nic nie wnosi. Wady soczewek (aberracje sferyczna, chromatyczna) koryguje się układami soczewek (achromaty). Zasada Fermata uzasadnia też zwierciadła paraboliczne i soczewki.
+
+\subsection{Oddziaływanie światła z ośrodkiem; prawa odbicia i załamania, całkowite wewnętrzne odbicie, dyspersja normalna i anomalna.}
+\textbf{Prawa odbicia i załamania.} Na granicy dwóch ośrodków część światła odbija się, część załamuje. \emph{Odbicie:} kąt padania równy kątowi odbicia, promienie padający, odbity i normalna leżą w jednej płaszczyźnie. \emph{Załamanie (Snelliusa):}
+\[ \frac{\sin\alpha}{\sin\beta}=\frac{n_2}{n_1}=\frac{v_1}{v_2},\qquad n=\frac cv=\sqrt{\varepsilon_r\mu_r}. \]
+Fala przy przejściu zachowuje częstość, zmienia długość $\lambda=\lambda_0/n$. Natężenia odbitej i załamanej wiązki opisują wzory Fresnela (dla padania prostopadłego $R=\big(\frac{n_1-n_2}{n_1+n_2}\big)^2$).
+
+\textbf{Całkowite wewnętrzne odbicie.} Przy przejściu do ośrodka rzadszego optycznie ($n_1>n_2$) kąt załamania jest większy od kąta padania. Gdy kąt padania osiąga wartość graniczną
+\[ \sin\alpha_g=\frac{n_2}{n_1}, \]
+promień załamany biegnie wzdłuż granicy, a dla $\alpha>\alpha_g$ całe światło ulega odbiciu (w ośrodku drugim pozostaje jedynie fala zanikająca). Zastosowania: światłowody, pryzmaty odbijające, endoskopy, diamenty (mały $\alpha_g\approx24^\circ$).
+
+\textbf{Dyspersja} to zależność współczynnika załamania od długości fali (częstości), $n=n(\lambda)$; powoduje rozszczepienie światła białego w pryzmacie i tęcze. Wynika z oddziaływania fali z elektronami ośrodka (model oscylatora Lorentza z częstościami własnymi $\omega_j$):
+\[ n^2(\omega)=1+\frac{Ne^2}{\varepsilon_0m}\sum_j\frac{f_j}{\omega_j^2-\omega^2-\ii\gamma_j\omega}. \]
+\emph{Dyspersja normalna}: $n$ rośnie z częstością (maleje z długością fali, $\dd n/\dd\lambda<0$), typowa daleko od linii absorpcji (np. szkło w zakresie widzialnym: niebieski załamuje się silniej niż czerwony). \emph{Dyspersja anomalna}: w pobliżu pasma absorpcji $n$ maleje ze wzrostem częstości ($\dd n/\dd\lambda>0$), połączona z silnym pochłanianiem. Prędkość grupowa $v_g=c/(n+\omega\,\dd n/\dd\omega)$ może wówczas różnić się od fazowej.
+
+\subsection{Polaryzacja fal elektromagnetycznych: prawo Malusa, kąt Brewstera, dwójłomność kryształów, dwójłomność wymuszona, aktywność optyczna ciał.}
+\textbf{Polaryzacja} dotyczy orientacji wektora $\vec E$ fali poprzecznej: liniowa (stały kierunek), kołowa i eliptyczna (końcówka wektora zakreśla okrąg lub elipsę). Światło naturalne jest niespolaryzowane (mieszanina wszystkich kierunków), a polaryzator wycina jedną składową.
+
+\textbf{Prawo Malusa:} natężenie światła spolaryzowanego liniowo po przejściu przez polaryzator (analizator) ustawiony pod kątem $\theta$ do kierunku polaryzacji,
+\[ I=I_0\cos^2\theta. \]
+Światło naturalne po przejściu przez idealny polaryzator ma natężenie $I_0/2$.
+
+\textbf{Kąt Brewstera.} Przy odbiciu od dielektryka światło jest częściowo spolaryzowane; dla kąta padania
+\[ \tan\alpha_B=\frac{n_2}{n_1} \]
+promień odbity jest całkowicie spolaryzowany liniowo (drgania prostopadłe do płaszczyzny padania), a promienie odbity i załamany są wzajemnie prostopadłe ($\alpha_B+\beta=90^\circ$). Dla powietrze--szkło $\alpha_B\approx56^\circ$. Zastosowanie: okulary polaryzacyjne eliminujące odblaski, okienka Brewstera w laserach.
+
+\textbf{Dwójłomność kryształów.} W kryształach anizotropowych (kalcyt, kwarc) współczynnik załamania zależy od kierunku polaryzacji względem osi optycznej: wiązka rozdziela się na promień \emph{zwyczajny} ($o$, spełnia prawo Snelliusa, $n_o$) i \emph{nadzwyczajny} ($e$, $n_e$), spolaryzowane wzajemnie prostopadle. Płytki ćwierć- i półfalowe ($\Delta n\,d=\lambda/4,\ \lambda/2$) zmieniają stan polaryzacji (liniowa $\leftrightarrow$ kołowa).
+
+\textbf{Dwójłomność wymuszona} występuje w ośrodkach izotropowych poddanych zewnętrznemu oddziaływaniu: polu elektrycznemu (efekt Kerra $\Delta n=\lambda KE^2$, efekt Pockelsa -- liniowy w $E$; modulatory światła), magnetycznemu (efekt Cottona--Moutona) lub naprężeniom mechanicznym (fotoelastyczność, badanie naprężeń w konstrukcjach).
+
+\textbf{Aktywność optyczna} to skręcanie płaszczyzny polaryzacji światła liniowego przy przejściu przez niektóre substancje (kwarc, roztwory cukru, aminokwasów): $\alpha=[\alpha]\,c\,l$; wynika z asymetrii cząsteczek (chiralności). Odmianą jest skręcenie wymuszone polem magnetycznym (efekt Faradaya $\alpha=VBl$), zastosowanie: polarymetria, izolatory optyczne.
+
+\subsection{Naturalna szerokość linii widmowej -- czas życia stanów wzbudzonych. Stany metatrwałe.}
+Atom wzbudzony pozostaje w stanie o energii $E_n$ przez skończony czas życia $\tau$; liczba atomów maleje wykładniczo, $N(t)=N_0e^{-t/\tau}$, a $1/\tau=A$ to współczynnik Einsteina emisji spontanicznej. Z zasady nieoznaczoności energia–czas $\Delta E\,\Delta t\gtrsim\hbar/2$ poziom o skończonym czasie życia nie ma ściśle określonej energii:
+\[ \Delta E\sim\frac\hbar\tau,\qquad \Gamma=\frac\hbar\tau,\qquad \Delta\nu=\frac1{2\pi\tau}. \]
+Linia widmowa ma więc \emph{naturalną szerokość} i kształt lorentzowski $I(\nu)\propto\dfrac{1}{(\nu-\nu_0)^2+(\Delta\nu/2)^2}$. Dla przejść dozwolonych w zakresie widzialnym $\tau\sim10^{-8}$ s, czyli $\Delta\nu\sim10$ MHz (względna szerokość $\sim10^{-8}$) -- znacznie mniej niż poszerzenie dopplerowskie ($\sim1$ GHz) czy zderzeniowe, więc obserwowane linie są zwykle szersze; naturalną szerokość uzyskuje się metodami spektroskopii bez efektu Dopplera.
+
+\textbf{Stany metatrwałe} (metastabilne) to stany wzbudzone o nietypowo długim czasie życia ($10^{-3}$ s i dłużej, nawet godziny), bo przejście do niższego stanu jest \emph{wzbronione} regułami wyboru (np. dla przejść dipolowych elektrycznych $\Delta l=\pm1$, $\Delta J=0,\pm1$, zmiana spinu), a zachodzi tylko dzięki słabym procesom wyższego rzędu (kwadrupolowym, magnetycznym) lub zderzeniom. Przykłady: stan $2s$ wodoru ($\tau\approx0{,}12$ s), stany trypletowe helu $2^3S$, poziomy neonu w laserze He--Ne, poziom chromu w laserze rubinowym. \emph{Znaczenie:} długo żyjący poziom umożliwia nagromadzenie wzbudzonych atomów (inwersję obsadzeń), co jest warunkiem działania lasera; odpowiada też za fosforescencję i świecenie ciał po wyłączeniu źródła. Wąskie linie z poziomów metatrwałych stosuje się w zegarach optycznych.
+
+\textbf{Przykład liczbowy.} Dla $\tau=10^{-8}$ s: $\Delta\nu=1/(2\pi\tau)\approx16$ MHz, $\Gamma=\hbar/\tau\approx6{,}6\cdot10^{-8}$ eV, a względna szerokość linii $\Delta\nu/\nu\sim3\cdot10^{-8}$ dla $\nu\sim5\cdot10^{14}$ Hz. Poszerzenie dopplerowskie dla sodu ($\lambda=589$ nm) w $300$ K: $\Delta\nu_D=\nu_0\sqrt{8kT\ln2/mc^2}\approx1{,}3$ GHz, czyli około $80$ razy więcej, a zderzeniowe rośnie z ciśnieniem. Stan $2s$ wodoru ($\tau\approx0{,}12$ s) ma naturalną szerokość $\sim1$ Hz; to jeden z powodów jego wykorzystania w spektroskopii precyzyjnej. Reguły wyboru: $\Delta l=\pm1$, $\Delta m=0,\pm1$, a przejścia $0\to0$ i zmiana parzystości są wzbronione dla dipola E1.
+

@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\fi
+\IfFileExists{polish.ldf}{\usepackage[polish]{babel}}{}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,enumitem,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{itemsep=1pt,topsep=2pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\rot}{\nabla\times}
+\newcommand{\diver}{\nabla\cdot}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+
+\title{Opracowanie zagadnień na egzamin licencjacki\\ Fizyka, studia I stopnia}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Opracowanie obejmuje wszystkie zagadnienia z listy pytań na egzamin dyplomowy: fizyka ogólna (37), fizyka teoretyczna (17) oraz ekonofizyka (8).
+Każde zagadnienie zawiera definicje, najważniejsze wzory, krótkie wyprowadzenia i przykłady. Skrót: $G=6{,}674\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$,
+$k=1{,}381\cdot10^{-23}\,\mathrm{J/K}$, $R=8{,}314\,\mathrm{J/(mol\,K)}$, $c=2{,}998\cdot10^{8}\,\mathrm{m/s}$, $h=6{,}626\cdot10^{-34}\,\mathrm{J\,s}$, $\hbar=h/2\pi$, $\varepsilon_0=8{,}854\cdot10^{-12}\,\mathrm{F/m}$, $\mu_0=4\pi\cdot10^{-7}\,\mathrm{H/m}$.
+\end{abstract}
+\tableofcontents
+\newpage
+
+\section{Lista pytań z fizyki ogólnej}
+\input{f1}
+\input{f2}
+\input{f3}
+\input{f4}
+
+\section{Lista pytań z fizyki teoretycznej}
+\input{t1}
+\input{t2}
+
+\section{Lista pytań z ekonofizyki}
+\input{e1}
+
+\end{document}

@@ -1,0 +1,132 @@
+\subsection{Funkcja Lagrange'a i równania Lagrange'a na przykładzie oscylatora harmonicznego. Rozwiązania równania Lagrange'a.}
+\textbf{Formalizm Lagrange'a.} Układ mechaniczny o $s$ stopniach swobody opisują współrzędne uogólnione $q_i$ i prędkości uogólnione $\dot q_i$. \emph{Funkcja Lagrange'a} to różnica energii kinetycznej i potencjalnej,
+\[ L(q,\dot q,t)=T-V. \]
+Zasada najmniejszego działania (Hamiltona): rzeczywisty ruch między stanami w chwilach $t_1,t_2$ czyni stacjonarnym działanie $S=\int_{t_1}^{t_2}L\,\dd t$ ($\delta S=0$), co prowadzi do równań Eulera--Lagrange'a:
+\[ \frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_i}-\frac{\partial L}{\partial q_i}=0,\qquad i=1,\dots,s. \]
+Równania są niezmiennicze względem wyboru współrzędnych, a pędy uogólnione $p_i=\partial L/\partial\dot q_i$; współrzędna cykliczna (nieobecna w $L$) daje stały pęd (twierdzenie Noether).
+
+\textbf{Oscylator harmoniczny} (masa $m$ na sprężynie $k$, jedna współrzędna $x$):
+\[ L=\tfrac12m\dot x^2-\tfrac12kx^2. \]
+Obliczamy: $\partial L/\partial\dot x=m\dot x$, $\partial L/\partial x=-kx$, więc równanie Lagrange'a
+\[ m\ddot x+kx=0\ \Longleftrightarrow\ \ddot x+\omega^2x=0,\qquad \omega=\sqrt{k/m}, \]
+czyli to samo, co z II zasady Newtona.
+
+\textbf{Rozwiązanie.} Równanie liniowe jednorodne o stałych współczynnikach; podstawienie $x=e^{\lambda t}$ daje $\lambda=\pm\ii\omega$, więc
+\[ x(t)=A\cos(\omega t+\varphi)=C_1\cos\omega t+C_2\sin\omega t, \]
+gdzie stałe wynikają z warunków początkowych $x(0)=x_0$, $\dot x(0)=v_0$: $C_1=x_0$, $C_2=v_0/\omega$, $A=\sqrt{x_0^2+v_0^2/\omega^2}$. Okres $T=2\pi\sqrt{m/k}$ nie zależy od amplitudy (izochronizm). Funkcja $L$ nie zależy jawnie od czasu, więc zachowana jest energia $E=\dot x\,\partial L/\partial\dot x-L=\tfrac12m\dot x^2+\tfrac12kx^2$.
+
+\textbf{Wyprowadzenie równań i uwagi.} Wariacja działania: $\delta S=\int_{t_1}^{t_2}\big(\frac{\partial L}{\partial q}\delta q+\frac{\partial L}{\partial\dot q}\delta\dot q\big)\dd t=\int\big(\frac{\partial L}{\partial q}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q}\big)\delta q\,\dd t+\Big[\frac{\partial L}{\partial\dot q}\delta q\Big]_{t_1}^{t_2}$; wyraz brzegowy znika, bo $\delta q(t_1)=\delta q(t_2)=0$, a ponieważ $\delta q$ jest dowolne, otrzymujemy równania E--L. Dla oscylatora dwuwymiarowego izotropowego $L=\tfrac12m(\dot x^2+\dot y^2)-\tfrac12k(x^2+y^2)$ każda współrzędna spełnia osobne równanie, a dodatkowo zachowany jest moment pędu $l_z=m(x\dot y-y\dot x)$ (symetria obrotowa). Lagrangian nie jest wyznaczony jednoznacznie: $L'=L+\dd F(q,t)/\dd t$ daje te same równania.
+
+\subsection{Stopnie swobody, uogólnione położenia i prędkości na przykładzie swobodnego ruchu punktu materialnego po powierzchni kuli -- równania Lagrange'a.}
+\textbf{Stopnie swobody} to liczba niezależnych współrzędnych potrzebnych do jednoznacznego opisu położenia układu: $s=3N-k$ dla $N$ punktów i $k$ więzów holonomicznych. Punkt swobodny ma $s=3$. Jeśli punkt jest zmuszony do poruszania się po sferze o promieniu $R$ (więz $x^2+y^2+z^2=R^2$), to $s=3-1=2$: wybieramy \emph{współrzędne uogólnione} $q_1=\theta$ (kąt biegunowy), $q_2=\varphi$ (kąt azymutalny), a \emph{prędkości uogólnione} $\dot\theta,\dot\varphi$. Związek ze współrzędnymi kartezjańskimi:
+\[ x=R\sin\theta\cos\varphi,\quad y=R\sin\theta\sin\varphi,\quad z=R\cos\theta. \]
+Więzy nie wchodzą do równań w jawnej postaci (siły reakcji nie wykonują pracy).
+
+\textbf{Funkcja Lagrange'a.} Energia kinetyczna: $v^2=\dot x^2+\dot y^2+\dot z^2=R^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)$, więc dla ruchu swobodnego (brak sił, $V=0$)
+\[ L=T=\tfrac12mR^2\big(\dot\theta^2+\sin^2\theta\,\dot\varphi^2\big). \]
+\textbf{Równania Lagrange'a:}
+\begin{align*}
+\theta:&\quad \frac{\dd}{\dd t}(mR^2\dot\theta)-mR^2\sin\theta\cos\theta\,\dot\varphi^2=0\ \Rightarrow\ \ddot\theta=\sin\theta\cos\theta\,\dot\varphi^2,\\
+\varphi:&\quad \frac{\dd}{\dd t}\big(mR^2\sin^2\theta\,\dot\varphi\big)=0\ \Rightarrow\ p_\varphi=mR^2\sin^2\theta\,\dot\varphi=l_z=\text{const}.
+\end{align*}
+Współrzędna $\varphi$ jest cykliczna: zachowana jest składowa $z$ momentu pędu. Zachowana jest też energia, $E=T=\text{const}$ (czyli $|v|=\text{const}$). Eliminując $\dot\varphi=l_z/(mR^2\sin^2\theta)$ otrzymujemy równanie dla $\theta$ z potencjałem efektywnym $l_z^2/(2mR^2\sin^2\theta)$. \emph{Rozwiązania:} ruch odbywa się po \emph{kole wielkim} (geodezyjna sfery); dla $l_z=0$ ($\dot\varphi=0$) po południku $\theta=\omega t+\theta_0$, dla $\theta=\pi/2$ po równiku $\varphi=\omega t$ ($\dot\varphi=l_z/mR^2$). Ogólny ruch to koło wielkie nachylone do równika.
+
+\textbf{Uzupełnienie.} Więz $r=R$ jest holonomiczny; siła reakcji więzów jest prostopadła do powierzchni, więc nie wykonuje pracy wirtualnej (zasada d'Alemberta) i znika z równań Lagrange'a we współrzędnych uogólnych. Gdybyśmy użyli współrzędnych kartezjańskich, należałoby wprowadzić mnożnik Lagrange'a $\lambda$: $m\ddot{\vec r}=\lambda\vec r$. Dodając potencjał grawitacyjny $V=mgR\cos\theta$ otrzymujemy \emph{wahadło sferyczne}: $L=\tfrac12mR^2(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)-mgR\cos\theta$, w którym nadal zachowane są $p_\varphi$ i energia, a ruch $\theta(t)$ odbywa się w potencjale efektywnym $\dfrac{l_z^2}{2mR^2\sin^2\theta}-mgR\cos\theta$; dla $\dot\varphi=\text{const}$, $\theta=\text{const}$ -- wahadło stożkowe z $\dot\varphi^2=g/(R\cos\theta)$.
+
+\subsection{Funkcja Hamiltona i równania Hamiltona na przykładzie oscylatora harmonicznego. Rozwiązania równań Hamiltona.}
+\textbf{Formalizm Hamiltona.} Przez transformację Legendre'a z prędkości $\dot q_i$ na pędy uogólnione $p_i=\partial L/\partial\dot q_i$ definiuje się funkcję Hamiltona
+\[ H(q,p,t)=\sum_ip_i\dot q_i-L. \]
+Dla układów z więzami niezależnymi od czasu i potencjałem niezależnym od prędkości $H=T+V$ (energia całkowita, wyrażona przez $q$ i $p$). Układ $s$ równań drugiego rzędu zastępują $2s$ równania pierwszego rzędu (\emph{równania Hamiltona}):
+\[ \dot q_i=\frac{\partial H}{\partial p_i},\qquad \dot p_i=-\frac{\partial H}{\partial q_i}. \]
+Dla $H$ niezależnego jawnie od czasu $\dd H/\dd t=0$.
+
+\textbf{Oscylator harmoniczny.} Z $L=\tfrac12m\dot x^2-\tfrac12kx^2$: $p=m\dot x$, więc
+\[ H(x,p)=\frac{p^2}{2m}+\frac{kx^2}{2}. \]
+Równania Hamiltona: $\dot x=\dfrac pm$, $\dot p=-kx$, czyli $\ddot x=-\dfrac kmx$. Rozwiązanie z warunkami początkowymi $x_0,p_0$:
+\[ x(t)=x_0\cos\omega t+\frac{p_0}{m\omega}\sin\omega t,\qquad p(t)=p_0\cos\omega t-m\omega x_0\sin\omega t,\qquad \omega=\sqrt{k/m}. \]
+\textbf{Przestrzeń fazowa.} Trajektorie w płaszczyźnie $(x,p)$ są elipsami $H=E$:
+\[ \frac{x^2}{2E/k}+\frac{p^2}{2mE}=1, \]
+o półosiach $\sqrt{2E/k}$ i $\sqrt{2mE}$, przebieganymi w kierunku zgodnym z ruchem wskazówek zegara; pole elipsy $\pi\sqrt{2E/k}\sqrt{2mE}=2\pi E/\omega$ (zmienna działania $J=E/\omega$ jest niezmiennikiem adiabatycznym i po skwantowaniu $E=\hbar\omega(n+\tfrac12)$). Przepływ fazowy zachowuje objętość (twierdzenie Liouville'a). Nawias Poissona $\{x,p\}=1$ jest klasycznym odpowiednikiem komutatora $[\hat x,\hat p]=\ii\hbar$.
+
+\subsection{Położenia i pędy uogólnione na przykładzie wahadła matematycznego -- równania Hamiltona; przybliżenie małych drgań.}
+Wahadło matematyczne: punkt o masie $m$ na nieważkiej nici długości $l$ w polu grawitacyjnym; jedyny stopień swobody to kąt wychylenia $\theta$ od pionu (współrzędna uogólniona $q=\theta$, prędkość uogólniona $\dot\theta$).
+\[ T=\tfrac12ml^2\dot\theta^2,\qquad V=-mgl\cos\theta,\qquad L=\tfrac12ml^2\dot\theta^2+mgl\cos\theta. \]
+\textbf{Pęd uogólniony} (moment pędu względem punktu zawieszenia): $p_\theta=\partial L/\partial\dot\theta=ml^2\dot\theta$. \textbf{Hamiltonian:}
+\[ H=\frac{p_\theta^2}{2ml^2}-mgl\cos\theta. \]
+\textbf{Równania Hamiltona:}
+\[ \dot\theta=\frac{p_\theta}{ml^2},\qquad \dot p_\theta=-mgl\sin\theta\ \Longrightarrow\ \ddot\theta+\frac gl\sin\theta=0. \]
+\textbf{Małe drgania.} Dla $|\theta|\ll1$: $\sin\theta\approx\theta$, $\cos\theta\approx1-\tfrac12\theta^2$ i
+\[ H\approx\frac{p_\theta^2}{2ml^2}+\frac12mgl\,\theta^2-mgl,\qquad \ddot\theta+\omega^2\theta=0,\quad \omega=\sqrt{\frac gl},\quad T=2\pi\sqrt{\frac lg}. \]
+To oscylator harmoniczny; $\theta(t)=\theta_0\cos(\omega t+\varphi)$. Dokładniejsza analiza (całka eliptyczna) daje zależność okresu od amplitudy $\theta_0$: $T\approx T_0\big(1+\tfrac1{16}\theta_0^2+\dots\big)$. \emph{Portret fazowy} $(\theta,p_\theta)$: dla $E<mgl$ zamknięte krzywe (oscylacje), dla $E=mgl$ separatrysa (dojście do górnego położenia niestabilnego $\theta=\pi$), dla $E>mgl$ obroty. Energia $E$ jest stałą ruchu, a $\theta=0$ jest punktem równowagi stabilnej, $\theta=\pi$ niestabilnej.
+
+\textbf{Uzupełnienie.} Dokładny okres wahadła o amplitudzie $\theta_0$ wyraża całka eliptyczna pierwszego rodzaju: $T=4\sqrt{l/g}\,K\big(\sin\tfrac{\theta_0}{2}\big)$, $K(k)=\int_0^{\pi/2}\dfrac{\dd\phi}{\sqrt{1-k^2\sin^2\phi}}$; dla $\theta_0=60^\circ$ okres jest o $7{,}3\%$ większy niż $T_0$, a dla $\theta_0\to\pi$ rośnie logarytmicznie do nieskończoności (separatrysa). Równania Hamiltona można zapisać za pomocą nawiasów Poissona: $\dot\theta=\{\theta,H\}$, $\dot p_\theta=\{p_\theta,H\}$. Linearyzacja wokół $\theta=\pi$ (wahadło odwrócone) daje $\ddot\xi=+\frac gl\xi$ -- rozwiązania rosnące wykładniczo, niestabilne; punkt siodłowy w portrecie fazowym. Wahadło małych drgań kwantowo ma energie $E_n=\hbar\omega(n+\tfrac12)$.
+
+\subsection{Pojęcie ładunku próbnego i siła Lorentza -- ruch ładunku próbnego w stałym polu elektrycznym i magnetycznym.}
+\textbf{Ładunek próbny} to dostatecznie mały ładunek punktowy $q$, którego własne pole nie zaburza rozkładu źródeł pola i który służy do jego pomiaru: $\vec E=\lim_{q\to0}\vec F/q$. \textbf{Siła Lorentza} działająca na ładunek $q$ o prędkości $\vec v$ w polach $\vec E$ i $\vec B$:
+\[ \vec F=q\big(\vec E+\vec v\times\vec B\big),\qquad m\dot{\vec v}=\vec F. \]
+\textbf{Ruch w stałym polu elektrycznym} ($\vec B=0$): przyspieszenie $\vec a=q\vec E/m$ stałe; $\vec v=\vec v_0+\vec at$, $\vec r=\vec r_0+\vec v_0t+\tfrac12\vec at^2$ -- ruch jak w polu grawitacyjnym: jednostajnie przyspieszony (wzdłuż $\vec E$) lub rzut ukośny (parabola) przy $\vec v_0\not\parallel\vec E$. Praca $W=q\Delta\varphi$, a zmiana energii kinetycznej $\Delta E_k=qU$ (zastosowanie: działo elektronowe, kineskop).
+
+\textbf{Ruch w stałym polu magnetycznym} ($\vec E=0$): siła $q\vec v\times\vec B$ jest prostopadła do prędkości, więc \emph{nie wykonuje pracy} ($|\vec v|=\text{const}$, $E_k$ stała). Dla $\vec v\perp\vec B$ ruch odbywa się po okręgu o promieniu i częstości cyklotronowej
+\[ r=\frac{mv}{|q|B},\qquad \omega_c=\frac{|q|B}{m},\qquad T=\frac{2\pi m}{|q|B}, \]
+niezależnej od prędkości. Gdy $\vec v$ ma składową równoległą do $\vec B$, $v_\parallel=\text{const}$ i tor jest \emph{spiralą} (linią śrubową) o skoku $2\pi mv_\parallel/(|q|B)$. Zastosowania: spektrometr mas ($m/q=B^2r/E$ przy selektorze prędkości), cyklotron, pułapki magnetyczne, zorze polarne.
+
+\textbf{Pola skrzyżowane} ($\vec E\perp\vec B$): w układzie poruszającym się z prędkością dryfu $\vec v_d=\dfrac{\vec E\times\vec B}{B^2}$ znika pole elektryczne; ruch to złożenie obiegu cyklotronowego i dryfu (cykloida); dla $v=E/B$ ładunek porusza się bez odchylenia (filtr prędkości). Ten dryf nie zależy od znaku i masy ładunku; odkrycie elektronu (Thomson) i efekt Halla opierają się na tych zależnościach.
+
+\textbf{Uzupełnienie.} Równanie $\dfrac{\dd\vec p}{\dd t}=q(\vec E+\vec v\times\vec B)$ jest słuszne także relatywistycznie z $\vec p=\gamma m\vec v$; wtedy $\omega_c=qB/\gamma m$. Przykłady: elektron w polu $B=1$ T ma $\omega_c=1{,}76\cdot10^{11}\ \mathrm{s^{-1}}$ ($f\approx28$ GHz); elektron o energii $1$ keV ($v=1{,}88\cdot10^7$ m/s) w polu $1$ mT krąży po okręgu o promieniu $r=mv/eB\approx0{,}11$ m. W niejednorodnym polu pojawia się dryf gradientowy i krzywiznowy, a moment magnetyczny orbity $\mu=mv_\perp^2/2B$ jest niezmiennikiem adiabatycznym (pułapki lustrzane, pasy Van Allena). Ładunek przyspieszany promieniuje (moc Larmora $P=q^2a^2/6\pi\varepsilon_0c^3$), co ogranicza energię elektronów w synchrotronach.
+
+\subsection{Prawo Gaussa dla pola elektrycznego i magnetycznego (postać całkowa i różniczkowa). Prawo Coulomba jako konsekwencja prawa Gaussa.}
+\textbf{Pole elektryczne.} Strumień pola przez zamkniętą powierzchnię $S$ otaczającą objętość $V$ jest proporcjonalny do ładunku w jej wnętrzu:
+\[ \oint_S\vec E\cdot\dd\vec S=\frac{1}{\varepsilon_0}\int_V\rho\,\dd V=\frac{Q}{\varepsilon_0}\quad\Longleftrightarrow\quad \nabla\cdot\vec E=\frac{\rho}{\varepsilon_0}. \]
+Równoważność postaci wynika z twierdzenia Gaussa--Ostrogradskiego $\oint\vec E\cdot\dd\vec S=\int\nabla\cdot\vec E\,\dd V$ zastosowanego do dowolnej objętości. Ładunki są źródłami pola, a linie sił zaczynają się na ładunkach dodatnich i kończą na ujemnych.
+
+\textbf{Pole magnetyczne.} Nie ma ładunków magnetycznych (monopoli), linie indukcji są zamknięte, więc strumień przez dowolną powierzchnię zamkniętą wynosi zero:
+\[ \oint_S\vec B\cdot\dd\vec S=0\quad\Longleftrightarrow\quad \nabla\cdot\vec B=0. \]
+Konsekwencja: $\vec B=\nabla\times\vec A$ (potencjał wektorowy). Poszukiwania monopoli (Diraca) dotychczas bez wyniku.
+
+\textbf{Prawo Coulomba z prawa Gaussa.} Niech ładunek punktowy $q$ znajduje się w początku układu. Z symetrii sferycznej pole ma postać $\vec E=E(r)\hat r$, a $E$ jest stałe na sferze o promieniu $r$. Stosujemy prawo Gaussa do tej sfery:
+\[ \oint\vec E\cdot\dd\vec S=E(r)\cdot4\pi r^2=\frac q{\varepsilon_0}\ \Rightarrow\ E(r)=\frac{q}{4\pi\varepsilon_0r^2}. \]
+Siła na ładunek próbny $q_0$ wynosi $\vec F=q_0\vec E=\dfrac{qq_0}{4\pi\varepsilon_0r^2}\hat r$ -- prawo Coulomba. Zależność $r^{-2}$ jest związana z trójwymiarowością przestrzeni (powierzchnia sfery $\propto r^2$). Odwrotnie: z prawa Coulomba i superpozycji można wyprowadzić prawo Gaussa przez całkowanie po kącie bryłowym. Zastosowania: pole naładowanej kuli, płaszczyzny, pręta.
+
+\textbf{Przykłady zastosowań.} Jednorodnie naładowana kula o gęstości $\rho$ i promieniu $R$: dla $r<R$ z prawa Gaussa $E\cdot4\pi r^2=\rho\tfrac43\pi r^3/\varepsilon_0$, więc $E=\dfrac{\rho r}{3\varepsilon_0}$; dla $r>R$ pole jak od ładunku punktowego. Łącząc $\nabla\cdot\vec E=\rho/\varepsilon_0$ z $\vec E=-\nabla\varphi$ otrzymujemy równanie Poissona $\nabla^2\varphi=-\rho/\varepsilon_0$. Sprawdzenie dla ładunku punktowego: $\nabla\cdot(\hat r/r^2)=4\pi\delta^3(\vec r)$. Gdyby istniały monopole magnetyczne o gęstości $\rho_m$, prawo $\nabla\cdot\vec B=0$ zmieniłoby się na $\nabla\cdot\vec B=\mu_0\rho_m$; brak monopoli oznacza także, że linie $\vec B$ są zamknięte i że pole magnetyczne wynika z ruchu ładunków.
+
+\subsection{Prawo Faradaya (postać całkowa i różniczkowa); wzbudzanie siły elektromotorycznej w obwodach elektrycznych.}
+\textbf{Prawo indukcji Faradaya:} zmiana w czasie strumienia magnetycznego $\Phi_B=\int_S\vec B\cdot\dd\vec S$ przez powierzchnię rozpiętą na konturze $C$ wytwarza w nim SEM, równą cyrkulacji wirowego pola elektrycznego:
+\[ \oint_C\vec E\cdot\dd\vec l=-\frac{\dd}{\dd t}\int_S\vec B\cdot\dd\vec S\quad\Longleftrightarrow\quad \nabla\times\vec E=-\frac{\partial\vec B}{\partial t}. \]
+Postać różniczkowa wynika z twierdzenia Stokesa $\oint\vec E\cdot\dd\vec l=\int(\nabla\times\vec E)\cdot\dd\vec S$ dla nieruchomego konturu. Znak „$-$'' (reguła Lenza) zapewnia zgodność z zasadą zachowania energii: prąd indukowany przeciwdziała zmianie strumienia. Pole indukowane jest \emph{niezachowawcze} (wirowe), w odróżnieniu od elektrostatycznego ($\nabla\times\vec E=0$).
+
+\textbf{SEM w obwodach.} Dla zamkniętego obwodu $\varepsilon=\oint\vec E'\cdot\dd\vec l=-\dd\Phi_B/\dd t$, gdzie $\vec E'=\vec E+\vec v\times\vec B$ jest polem widzianym w układzie przewodnika. SEM można wzbudzić na trzy sposoby: (1) zmieniając $B(t)$ (transformator); (2) zmieniając pole powierzchni obwodu; (3) zmieniając orientację obwodu względem $\vec B$. Przykłady:
+\begin{itemize}
+\item pręt o długości $l$ poruszający się z prędkością $\vec v\perp\vec B$ po szynach: $\varepsilon=Blv$ (z siły Lorentza na elektrony);
+\item ramka o powierzchni $S$ obracana z prędkością kątową $\omega$: $\Phi=BS\cos\omega t$, $\varepsilon=BS\omega\sin\omega t$ -- prądnica prądu przemiennego;
+\item obwód o indukcyjności $L$: $\varepsilon=-L\,\dd I/\dd t$ (samoindukcja), co daje stałą czasową $\tau=L/R$ narastania prądu w obwodzie RL.
+\end{itemize}
+Z kierunku $\varepsilon$ określonego regułą Lenza wynika np. hamowanie magnesu spadającego w rurze miedzianej (prądy wirowe).
+
+\textbf{Przykład i uwagi.} Pętla kołowa o promieniu $r$ w jednorodnym polu $B(t)=B_0\sin\omega t$ (prostopadłym do pętli): $\varepsilon=-\pi r^2B_0\omega\cos\omega t$; z symetrii pole indukowane styczne $E_\varphi\cdot2\pi r=\varepsilon$, więc $E_\varphi=-\tfrac12rB_0\omega\cos\omega t$ -- pole niezachowawcze, istniejące nawet bez przewodnika. Zgodność z zasadą względności: ruch magnesu względem nieruchomej pętli (pole wirowe $\vec E$) i ruch pętli względem nieruchomego magnesu (siła Lorentza) dają ten sam wynik $\varepsilon=-\dd\Phi/\dd t$. Zachowanie energii wymaga znaku minus (Lenz). W jednostkach SI energia pola magnetycznego w cewce $W=\tfrac12LI^2=\int\dfrac{B^2}{2\mu_0}\dd V$.
+
+\subsection{Prawo Ampère'a -- Maxwella (postać całkowa i różniczkowa); proces ładowania kondensatora płaskiego prądem o stałym natężeniu.}
+\textbf{Prawo Ampère'a} w magnetostatyce: $\oint\vec B\cdot\dd\vec l=\mu_0I$, $\nabla\times\vec B=\mu_0\vec j$. Maxwell zauważył jego niespójność w stanach zależnych od czasu (dywergencja rotacji jest zero, a $\nabla\cdot\vec j=-\partial_t\rho\neq0$) i uzupełnił je o \emph{prąd przesunięcia} $\vec j_d=\varepsilon_0\partial\vec E/\partial t$:
+\[ \oint_C\vec B\cdot\dd\vec l=\mu_0\Big(I+\varepsilon_0\frac{\dd\Phi_E}{\dd t}\Big)\quad\Longleftrightarrow\quad \nabla\times\vec B=\mu_0\vec j+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}. \]
+Zmienne pole elektryczne jest więc źródłem pola magnetycznego (symetria z prawem Faradaya), co prowadzi do fal elektromagnetycznych.
+
+\textbf{Ładowanie kondensatora płaskiego} (okładki kołowe o promieniu $R$, odległość $d\ll R$) prądem stałym $I$. Ładunek $Q=It$, pole między okładkami (pomijając brzegi) $E=\dfrac Q{\varepsilon_0\pi R^2}=\dfrac{It}{\varepsilon_0\pi R^2}$ rośnie liniowo. Przy okładkach ciągłość prądu przewodzenia przerywa się, jednak
+\[ \varepsilon_0\frac{\dd\Phi_E}{\dd t}=\varepsilon_0\pi R^2\frac{\dd E}{\dd t}=I, \]
+czyli prąd przesunięcia równa się prądowi przewodzenia i prąd całkowity jest ciągły. Pole magnetyczne w kondensatorze z symetrii osiowej wyznaczamy z prawa Ampère'a--Maxwella na okręgu o promieniu $r<R$ współosiowym z kondensatorem:
+\[ B\cdot2\pi r=\mu_0\varepsilon_0\frac{\dd E}{\dd t}\pi r^2\ \Rightarrow\ B(r)=\frac{\mu_0\varepsilon_0r}{2}\frac{\dd E}{\dd t}=\frac{\mu_0I\,r}{2\pi R^2}\quad(r<R), \]
+a na zewnątrz $B=\dfrac{\mu_0I}{2\pi r}$, czyli takie samo pole jak od przewodu z prądem. Wynik nie zależy od wyboru powierzchni opartej na konturze (płaszczyzna przez drut lub wybrzuszona między okładkami), co pokazuje konieczność dodania prądu przesunięcia.
+
+\textbf{Moc i przepływ energii.} Strumień wektora Poyntinga przez boczną powierzchnię kondensatora pokazuje, skąd bierze się energia. Na brzegu ($r=R$) $B=\mu_0I/2\pi R$, a $E=U/d$, więc $S=EB/\mu_0=\dfrac{UI}{2\pi Rd}$ i jest skierowane do wewnątrz; strumień przez powierzchnię boczną $2\pi Rd$ wynosi $S\cdot2\pi Rd=UI$, czyli dokładnie moc ładowania $\dd W/\dd t=\dd(\tfrac12CU^2)/\dd t=UI$. Energia wpływa więc do kondensatora przez pole z boków, a nie wzdłuż przewodów. Prąd przesunięcia ma gęstość $j_d=\varepsilon_0\partial_tE$ i istnieje także w próżni (np. w dielektryku $j_d=\partial_tD$); jego dodanie prowadzi do równania falowego i wartości $c=1/\sqrt{\mu_0\varepsilon_0}$.
+
+\subsection{Zasada zachowania ładunku jako konsekwencja równań Maxwella.}
+Równanie zachowania ładunku to \emph{równanie ciągłości} $\partial_t\rho+\nabla\cdot\vec j=0$, w postaci całkowej $\dd Q_V/\dd t=-\oint_S\vec j\cdot\dd\vec S$: ładunek w objętości zmienia się tylko przez prąd przez jej brzeg, bez tworzenia i niszczenia ładunku.
+
+\textbf{Wyprowadzenie.} Weźmy prawo Ampère'a--Maxwella w postaci różniczkowej
+\[ \nabla\times\vec B=\mu_0\vec j+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t} \]
+i obliczmy dywergencję obu stron. Dla dowolnego pola wektorowego $\nabla\cdot(\nabla\times\vec B)\equiv0$, więc
+\[ 0=\mu_0\,\nabla\cdot\vec j+\mu_0\varepsilon_0\frac{\partial}{\partial t}\big(\nabla\cdot\vec E\big). \]
+Podstawiając prawo Gaussa $\nabla\cdot\vec E=\rho/\varepsilon_0$:
+\[ \mu_0\Big(\nabla\cdot\vec j+\frac{\partial\rho}{\partial t}\Big)=0\ \Longrightarrow\ \frac{\partial\rho}{\partial t}+\nabla\cdot\vec j=0. \]
+Wynik jest zgodny też z postacią całkową (twierdzenie Gaussa--Ostrogradskiego). Równania Maxwella są więc \emph{niesprzeczne} tylko, jeśli ładunek jest zachowany; bez prądu przesunięcia otrzymalibyśmy $\nabla\cdot\vec j=0$ (zakaz ładowania kondensatora). Zachowanie ładunku jest związane z niezmienniczością cechowania (twierdzenie Noether dla symetrii $U(1)$). Bilans: $\dd Q/\dd t=-\oint\vec j\cdot\dd\vec S$; przykłady: ładowanie kondensatora, I prawo Kirchhoffa (w stanie ustalonym $\nabla\cdot\vec j=0$).
+
+\textbf{Postać relatywistyczna.} W zapisie kowariantnym równania niejednorodne mają postać $\partial_\mu F^{\mu\nu}=\mu_0J^\nu$, gdzie $J^\nu=(c\rho,\vec j)$. Ze względu na antysymetrię tensora pola $F^{\mu\nu}=-F^{\nu\mu}$ mamy $\partial_\nu\partial_\mu F^{\mu\nu}\equiv0$, więc automatycznie $\partial_\nu J^\nu=0$, czyli równanie ciągłości. Zachowanie ładunku jest powiązane z globalną symetrią $U(1)$ (zmiana fazy funkcji falowej) przez twierdzenie Noether, a lokalna niezmienniczość cechowania wymusza istnienie pola elektromagnetycznego. Przykłady: rozpad neutronu $n\to p+e^-+\bar\nu_e$ i anihilacja $e^-+e^+\to2\gamma$ zachowują ładunek. Eksperymenty dają dolną granicę czasu życia elektronu $>6\cdot10^{28}$ lat (rozpad z niezachowaniem ładunku nie obserwowany).
+

@@ -6,4 +6,4 @@ https://chemicalage.github.io/api/
 
 ## Repozytorium
 
-https://github.com/chemialage/api
+https://github.com/chemicalage/api
